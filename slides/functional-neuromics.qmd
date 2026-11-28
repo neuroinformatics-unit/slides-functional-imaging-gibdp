@@ -1,0 +1,23 @@
+## Introduction
+- Introduce the AMF team
+
+## Project overview
+- In-vivo imaging of neural activity lacks cell type specificity
+- Proposed solution;
+    - In vivo imaging as usual, need a high resolution z-stack 
+    - Extract 700 um slab orthogonal to the in-vivo imaging plane
+    - Clear the slab and perform HCR
+    - Use DAPI to link across rounds, and GCaMP to link across modalities
+
+## HCR
+- Brief introduction to HCR
+
+## Multimodal registration
+- Show the problem with two images of the same tissue, one with HCR and one with GCaMP
+
+## Proposed solution
+- High level overview of the proposed solution
+
+## Results
+- Show results of the proposed solution
+- Quantification of limits on accuracy and how 
