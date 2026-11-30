@@ -247,10 +247,15 @@ Capacity target is about 300 brains a year.
 
 ## Summary
 
+::: {.fragment}
 - We have developed an automated method for aligning multimodal in-vivo and ex-vivo data
     - Validated across multiple sites
+:::
+
+::: {.fragment}
 - This will be set up as a service, with a target throughput of 200–300 brains per year
     - Software and protocols will be openly available, with ease of set-up as a core design goal
+:::
 
 ::: {.notes}
 Summary of the second part: automated in-vivo/ex-vivo alignment, validated across multiple sites, to be set up as a
