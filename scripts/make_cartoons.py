@@ -520,18 +520,30 @@ def verifier():
 
 def search_overview():
     """High-level stand-in for the CellFFT / PatchNCC explanation, built up step by step:
-    1. the in-vivo field, transformed by one parameter set, scored against the ex-vivo image -> score map -> its tile
-       in the cube (the cube appears here, when it is first needed);
-    2. a second parameter set (the right one) -> a map with a strong peak -> another tile;
-    3. the rest of the cube (rotation x scale x depth) fills in; 4. priors restrict the search (dashed region);
-    5. ranked candidates; 6. the top hit highlighted (orange, in the cube and the list).
+    1. the in-vivo field, inverted (180 deg) as acquired;
+    2. it turns to one parameter set and is scored against the ex-vivo image -> score map;
+    3. the cube of score maps appears and the map goes into its tile;
+    4. a second parameter set (the right one, 10 deg off upright) -> a map with a strong peak -> another tile;
+    5. the rest of the cube (rotation x scale x depth) fills in; 6. priors restrict the search (dashed region);
+    7. ranked candidates; 8. the top hit highlighted (orange, in the cube and the list).
+    The in-vivo rotation is animated with CSS on two "custom" fragments (no opacity change).
     The in-vivo image is shown beside the ex-vivo one, never on top of it.
     Candidate bar lengths: real 697L CellFFT proposer scores."""
     pid = "so"
     rng = np.random.default_rng(7)
     HIT = ORANGE
+    RAW = 180                                          # in-vivo field as imaged: inverted relative to ex vivo
+    TILT = 145                                         # display angle for the first (wrong) parameter set
+    TRUE = 10                                          # display angle for the right parameter set: not cardinal
     out = [f'<svg viewBox="0 20 1000 420" width="100%" xmlns="http://www.w3.org/2000/svg" style="overflow: visible;">',
-           defs(pid)]
+           defs(pid),
+           '<style>'
+           '.reveal .slides section .fragment.custom.so-tilt, .reveal .slides section .fragment.custom.so-untilt'
+           '{opacity: 1; visibility: inherit;}'
+           f'.so-body {{transition: transform 0.9s ease; transform: rotate({RAW}deg);}}'
+           f'.so-tilt.visible .so-body {{transform: rotate({TILT}deg);}}'
+           f'.so-tilt.visible .so-untilt.visible .so-body {{transform: rotate({TRUE}deg);}}'
+           '</style>']
     frag = lambda k, body, cls="fragment": f'<g class="{cls}" data-fragment-index="{k}">{body}</g>'
     # ex-vivo image (cyan) with a dense clump
     ex_x, ex_y, ex_w, ex_h = 10, 80, 180, 180
@@ -549,14 +561,20 @@ def search_overview():
     iw = 72
     ix, iy = ex_x + ex_w + 14, ex_y + ex_h / 2 - iw / 2
     iv_rel = [((x - tx0) / tw, (y - ty0) / tw) for x, y in ex_pts if tx0 < x < tx0 + tw and ty0 < y < ty0 + tw]
+    # counter-rotate the cells by TRUE so that the right parameter set (displayed at TRUE deg) matches ex vivo
+    c_, s_ = np.cos(np.radians(-TRUE)), np.sin(np.radians(-TRUE))
+    iv_rel = [(0.5 + c_ * (fx - 0.5) - s_ * (fy - 0.5), 0.5 + s_ * (fx - 0.5) + c_ * (fy - 0.5)) for fx, fy in iv_rel]
+    iv_rel = [(fx, fy) for fx, fy in iv_rel if 0 <= fx <= 1 and 0 <= fy <= 1]
 
-    def in_vivo(angle, label):
-        cx, cy = ix + iw / 2, iy + iw / 2
-        body = f'<rect x="{ix}" y="{iy}" width="{iw}" height="{iw}" fill="{IMG_BG}" rx="3"/>'
-        body += "".join(f'<circle cx="{ix + 6 + fx * (iw - 12):.1f}" cy="{iy + 6 + fy * (iw - 12):.1f}" r="4" '
-                        f'fill="{MAGENTA_C}" filter="url(#{pid}-blur)"/>' for fx, fy in iv_rel)
-        return (f'<g transform="rotate({angle} {cx:.1f} {cy:.1f})">{body}</g>'
-                + text(cx, ex_y + ex_h + 26, "in vivo", 16, MUTED) + text(cx, ex_y + ex_h + 46, label, 14, MAGENTA_C))
+    # one in-vivo image: inverted as imaged (1), turned to parameter set 1 (2), to parameter set 2, 10 deg off upright (4)
+    cx, cy = ix + iw / 2, iy + iw / 2
+    body = f'<rect x="{ix}" y="{iy}" width="{iw}" height="{iw}" fill="{IMG_BG}" rx="3"/>'
+    body += "".join(f'<circle cx="{ix + 6 + fx * (iw - 12):.1f}" cy="{iy + 6 + fy * (iw - 12):.1f}" r="4" '
+                    f'fill="{MAGENTA_C}" filter="url(#{pid}-blur)"/>' for fx, fy in iv_rel)
+    body = (f'<g class="fragment custom so-tilt" data-fragment-index="2">'
+            f'<g class="fragment custom so-untilt" data-fragment-index="4">'
+            f'<g class="so-body" style="transform-origin: {cx:.1f}px {cy:.1f}px;">{body}</g></g></g>')
+    out.append(frag(1, body + text(cx, ex_y + ex_h + 26, "in vivo", 16, MUTED)))
 
     # cube of score maps, shown from the first score on; tiles filled step by step (back layers first)
     fx0, fy0, ts, gap, n, L, ddx, ddy = 570, 128, 32, 4, 4, 4, 17, -15
@@ -576,8 +594,8 @@ def search_overview():
                     continue
                 pk = [(rng.uniform(0.3, 0.7), rng.uniform(0.3, 0.7), rng.uniform(0.05, 0.3))]
                 fill += heatmap(x, y, ts, pk, pid, rng, noise=1)
-        out.append(frag(1, g))
-        out.append(frag(3, fill))
+        out.append(frag(3, g))
+        out.append(frag(5, fill))
     g = text(fx0 + face / 2, fy0 + face + 22, "rotation", 15, MUTED)
     g += (f'<text x="0" y="0" font-size="15" fill="{MUTED}" text-anchor="middle" style="font-family: inherit;" '
           f'transform="translate({fx0 - 10} {fy0 + face / 2}) rotate(-90)">scale</text>')
@@ -585,35 +603,41 @@ def search_overview():
     dxm, dym = fx0 + face + 3 + (L - 1) * ddx / 2 + 12, fy0 + face + (L - 1) * ddy / 2 + 6
     g += (f'<text x="0" y="0" font-size="15" fill="{MUTED}" text-anchor="middle" style="font-family: inherit;" '
           f'transform="translate({dxm:.1f} {dym:.1f}) rotate({ang:.1f})">depth</text>')
-    out.append(frag(1, g))
+    out.append(frag(3, g))
 
     # scoring: the two scores turn the pair into a map of every translation
     mx, my, ms = 385, 105, 130
     g = f'<line x1="{ix + iw + 12}" y1="170" x2="{mx - 10}" y2="170" stroke="{MUTED}" stroke-width="2.5" marker-end="url(#{pid}-arr)"/>'
     g += text((ix + iw + mx) / 2 + 1, 160, "PatchNCC", 15, INK, "middle", "bold")
     g += text((ix + iw + mx) / 2 + 1, 192, "CellFFT", 15, INK, "middle", "bold")
-    out.append(frag(1, g))
+    out.append(frag(2, g))
     truth_f = ((tx0 + tw / 2 - ex_x) / ex_w, (ty0 + tw / 2 - ex_y) / ex_h)
-    for k, (angle, label, peak, tl) in enumerate([(35, "parameter set 1", (0.3, 0.3, 0.3), A),
-                                                  (0, "parameter set 2", (*truth_f, 1.0), B)]):
-        step = 1 + k
-        g = in_vivo(angle, label)
+    # parameter set 1: label + map at 2, arc + tile at 3 (with the grid), all but the tile leave at 4;
+    # parameter set 2: label + map + arc + tile at 4, its arc leaves when the cube fills (5)
+    for k, (label, peak, tl) in enumerate([("parameter set 1", (0.3, 0.3, 0.3), A),
+                                           ("parameter set 2", (*truth_f, 1.0), B)]):
+        g = text(cx, ex_y + ex_h + 46, label, 14, MAGENTA_C)
         g += heatmap(mx, my, ms, [peak], pid, np.random.default_rng(11 + k), noise=5)
         tx, ty = tile(0, *tl)
         arc = (f'<path d="M{mx + ms + 4},{my + ms / 2} Q{(mx + ms + tx) / 2 + 10:.0f},{min(my, ty) - 30:.0f} '
                f'{tx + ts / 2:.1f},{ty - 3:.1f}" fill="none" stroke="{MUTED}" stroke-width="2" stroke-dasharray="5 4" '
                f'marker-end="url(#{pid}-arr)"/>')
-        g += arc if step == 1 else frag(3, arc, "fragment fade-out")   # second arc leaves when the cube fills
-        # the first (wrong) parameter set gives way to the second; the second (right) one stays
-        out.append(frag(step + 1, frag(step, g), "fragment fade-out") if step == 1 else frag(step, g))
-        out.append(frag(step, heatmap(tx, ty, ts, [(0.55, 0.45, peak[2])], pid, np.random.default_rng(21 + k), noise=1)))
+        tile_map = heatmap(tx, ty, ts, [(0.55, 0.45, peak[2])], pid, np.random.default_rng(21 + k), noise=1)
+        if k == 0:
+            out.append(frag(4, frag(2, g), "fragment fade-out"))
+            out.append(frag(4, frag(3, arc), "fragment fade-out"))
+            out.append(frag(3, tile_map))
+        else:
+            out.append(frag(4, g))
+            out.append(frag(5, frag(4, arc), "fragment fade-out"))
+            out.append(frag(4, tile_map))
     # priors: a restricted region of parameter space (2D outline on the front face)
     px0, py0 = tile(0, 1, 0)[0] - 5, tile(0, 1, 0)[1] - 5
     pw = ph = 3 * ts + 2 * gap + 10
-    g = (f'<rect x="{px0}" y="{py0}" width="{pw}" height="{ph}" fill="none" stroke="#4178f3" stroke-width="2.5" '
-         f'stroke-dasharray="6 4" rx="4"/>')
+    g = (f'<rect x="{px0}" y="{py0}" width="{pw}" height="{ph}" fill="#5aaeff" fill-opacity="0.2" '
+         f'stroke="#5aaeff" stroke-width="3.5" stroke-dasharray="7 4" rx="4"/>')
     g += text(fx0 + face / 2 + (L - 1) * ddx / 2, org(L - 1)[1] - 12, "or restricted by priors", 15, "#4178f3")
-    out.append(frag(4, g))
+    out.append(frag(6, g))
     # ranked candidates
     hits = [70.3, 47.4, 46.6, 46.2, 46.2]
     bx, by, bw = 850, 112, 130
@@ -623,13 +647,13 @@ def search_overview():
         g += text(bx - 6, y + 14, f"#{k + 1}", 14, MUTED, "end")
         g += f'<rect x="{bx + 6}" y="{y}" width="{bw * v / hits[0]:.1f}" height="20" fill="#b9b9b9" rx="3"/>'
     g += text(bx + 6 + bw / 2, ex_y + ex_h + 26, "candidates", 16, MUTED)
-    out.append(frag(5, g))
+    out.append(frag(7, g))
     # the top hit: same colour in the cube and the list
     tx, ty = tile(0, *B)
     g = f'<rect x="{tx}" y="{ty}" width="{ts}" height="{ts}" fill="none" stroke="{HIT}" stroke-width="3" rx="3"/>'
     g += f'<rect x="{bx + 6}" y="{by}" width="{bw}" height="20" fill="{HIT}" rx="3"/>'
     g += f'<rect x="{bx - 30}" y="{by - 2}" width="30" height="22" fill="white"/>' + text(bx - 6, by + 14, "#1", 14, HIT, "end", "bold")
-    out.append(frag(6, g))
+    out.append(frag(8, g))
     out.append("</svg>")
     return "\n".join(out)
 

@@ -81,7 +81,8 @@ def draw(with_atlas, with_region=False):
                                 ec=BLUE, lw=2))
     tb.text(0.5, 0.915, "Per recorded cell", ha="center", fontsize=21, weight="bold")
     cols_x = {"cell": 0.06, "x": 0.15, "y": 0.235, "z": 0.32}       # room kept on the right for the region column
-    gx0, gw = 0.385, 0.088
+    gx0, gw = 0.385, 0.08
+    mx = gx0 + gw * len(GENES) + 0.03                                # '…': more genes in the panel
     rx = 0.9
     hy, ry, rh = 0.775, 0.665, 0.1
     tb.text(0.235, hy + 0.06, "in-vivo position (µm)", ha="center", fontsize=14, color=MUTED)
@@ -90,6 +91,7 @@ def draw(with_atlas, with_region=False):
         tb.text(x, hy, k, ha="center", fontsize=16.5, weight="bold", va="center")
     for j, gname in enumerate(GENES):
         tb.text(gx0 + gw * (j + 0.5), hy, gname, ha="center", fontsize=14, weight="bold", va="center", style="italic")
+    tb.text(mx, hy, "…", ha="center", fontsize=16.5, weight="bold", va="center", color=MUTED)
     if with_region:
         tb.text(rx, hy, "region", ha="center", fontsize=16.5, weight="bold", va="center")
     tb.plot([0.03, 0.97], [hy - 0.05, hy - 0.05], color=MUTED, lw=1)
@@ -104,6 +106,7 @@ def draw(with_atlas, with_region=False):
             tb.add_patch(Rectangle((gx0 + gw * j + 0.005, y - rh / 2 + 0.01), gw - 0.01, rh - 0.02, fc=c, ec="none"))
             tb.text(gx0 + gw * (j + 0.5), y, f"{100 * e:.0f}", ha="center", va="center", fontsize=16,
                     color="white" if e < 0.55 else INK, weight="bold")
+        tb.text(mx, y, "…", ha="center", va="center", fontsize=16.5, color=MUTED)
         if with_region:
             tb.text(rx, y, REGIONS[i], ha="center", va="center", fontsize=16.5)
     tb.text(0.5, ry - len(near) * rh + 0.01, "⋮", ha="center", fontsize=18, color=MUTED)

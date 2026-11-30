@@ -1,9 +1,8 @@
 ## Advanced Microscopy Facility (AMF)
 
 ```{=html}
-<div style="display:flex; justify-content:space-between; gap:2%; margin-top:0.2em;"><div style="text-align:center; width:31%;"><img src="img/amf/3d_rat_brain.jpg" style="width:100%; height:150px; object-fit:cover; margin:0; border-radius:4px;"><div style="font-size:0.55em; line-height:1.25; margin-top:4px;"><b>Whole-brain imaging</b><br><span style="color:#6b6b6b;">BrainSaw, mesoSPIM</span></div></div><div style="text-align:center; width:31%;"><img src="img/amf/omics_labelling.jpg" style="width:100%; height:150px; object-fit:cover; margin:0; border-radius:4px;"><div style="font-size:0.55em; line-height:1.25; margin-top:4px;"><b>Histology and transcriptomics</b><br><span style="color:#6b6b6b;">slide scanner, confocals</span></div></div><div style="text-align:center; width:31%;"><img src="img/amf/reso_align.jpg" style="width:100%; height:150px; object-fit:cover; margin:0; border-radius:4px;"><div style="font-size:0.55em; line-height:1.25; margin-top:4px;"><b>In vivo imaging support</b><br><span style="color:#6b6b6b;">20+ imaging rigs</span></div></div></div>
-<div style="display:flex; justify-content:center; gap:6%; margin-top:0.9em;"><div style="text-align:center; width:13.5%;"><img src="img/amf/rob_campbell.jpg" style="width:95px; height:95px; border-radius:50%; object-fit:cover; margin:0;"><div style="font-size:0.44em; line-height:1.2; margin-top:4px; white-space:nowrap;">Rob Campbell<br><span style="color:#6b6b6b;">Head of facility</span></div></div><div style="text-align:center; width:13.5%;"><img src="img/amf/peter_gordon.jpg" style="width:95px; height:95px; border-radius:50%; object-fit:cover; margin:0;"><div style="font-size:0.44em; line-height:1.2; margin-top:4px; white-space:nowrap;">Peter Gordon<br><span style="color:#6b6b6b;">Microscopy</span></div></div><div style="text-align:center; width:13.5%;"><img src="img/amf/jessica_broni-tabi.jpg" style="width:95px; height:95px; border-radius:50%; object-fit:cover; margin:0;"><div style="font-size:0.44em; line-height:1.2; margin-top:4px; white-space:nowrap;">Jessica Broni-Tabi<br><span style="color:#6b6b6b;">Histology</span></div></div><div style="text-align:center; width:13.5%;"><img src="img/amf/isabell_whiteley.jpg" style="width:95px; height:95px; border-radius:50%; object-fit:cover; margin:0;"><div style="font-size:0.44em; line-height:1.2; margin-top:4px; white-space:nowrap;">Isabell Whiteley<br><span style="color:#6b6b6b;">In vivo imaging</span></div></div></div>
-<div style="font-size:0.55em; margin-top:0.9em;"><b>Collaborators</b><br>Sandra&nbsp;Reinert, Sumiya&nbsp;Kuroda, Inês&nbsp;Sebti, Sarah&nbsp;Elnozahy, Takahiro&nbsp;Kanamori, Maxwell&nbsp;Shinn, Brant&nbsp;Yin, Shi&nbsp;Ying&nbsp;Tor, Jung&nbsp;Soo&nbsp;Kim, Adil&nbsp;Khan, Petr&nbsp;Znamenskiy, Kenneth&nbsp;Harris, Sonja&nbsp;Hofer, Tom&nbsp;Mrsic-Flogel</div>
+<div style="display:flex; justify-content:space-between; gap:2%; margin-top:1.1em;"><div style="text-align:center; width:31%;"><img src="img/amf/3d_rat_brain.jpg" style="width:100%; height:180px; object-fit:cover; margin:0; border-radius:4px;"><div style="font-size:0.55em; line-height:1.25; margin-top:4px;"><b>Whole-brain imaging</b><br><span style="color:#6b6b6b;">BrainSaw, mesoSPIM</span></div></div><div style="text-align:center; width:31%;"><img src="img/amf/omics_labelling.jpg" style="width:100%; height:180px; object-fit:cover; margin:0; border-radius:4px;"><div style="font-size:0.55em; line-height:1.25; margin-top:4px;"><b>Histology and transcriptomics</b><br><span style="color:#6b6b6b;">slide scanner, confocals</span></div></div><div style="text-align:center; width:31%;"><img src="img/amf/reso_align.jpg" style="width:100%; height:180px; object-fit:cover; margin:0; border-radius:4px;"><div style="font-size:0.55em; line-height:1.25; margin-top:4px;"><b>In vivo imaging support</b><br><span style="color:#6b6b6b;">20+ imaging rigs</span></div></div></div>
+<div style="display:flex; justify-content:center; gap:6%; margin-top:1.4em;"><div style="text-align:center; width:13.5%;"><img src="img/amf/rob_campbell.jpg" style="width:95px; height:95px; border-radius:50%; object-fit:cover; margin:0;"><div style="font-size:0.44em; line-height:1.2; margin-top:4px; white-space:nowrap;">Rob Campbell<br><span style="color:#6b6b6b;">Head of Facility</span></div></div><div style="text-align:center; width:13.5%;"><img src="img/amf/peter_gordon.jpg" style="width:95px; height:95px; border-radius:50%; object-fit:cover; margin:0;"><div style="font-size:0.44em; line-height:1.2; margin-top:4px; white-space:nowrap;">Peter Gordon<br><span style="color:#6b6b6b;">Microscopy</span></div></div><div style="text-align:center; width:13.5%;"><img src="img/amf/jessica_broni-tabi.jpg" style="width:95px; height:95px; border-radius:50%; object-fit:cover; margin:0;"><div style="font-size:0.44em; line-height:1.2; margin-top:4px; white-space:nowrap;">Jessica Broni-Tabi<br><span style="color:#6b6b6b;">Histology</span></div></div><div style="text-align:center; width:13.5%;"><img src="img/amf/isabell_whiteley.jpg" style="width:95px; height:95px; border-radius:50%; object-fit:cover; margin:0;"><div style="font-size:0.44em; line-height:1.2; margin-top:4px; white-space:nowrap;">Isabell Whiteley<br><span style="color:#6b6b6b;">In vivo imaging</span></div></div></div>
 ```
 
 ::: {.footer}
@@ -16,7 +15,7 @@ Handover from Alessandro. I'm shared between the NIU and the Advanced Microscopy
 whole-brain imaging on BrainSaw and the mesoSPIM, histology and spatial transcriptomics, and technical support for
 more than 20 in-vivo imaging rigs. photon-mosaic gives you clean traces from every recorded cell; this part is about
 what those cells are, and it sits right where the facility's histology and in-vivo work meet.
-The data in this talk come from our collaborators, listed at the bottom.
+The data in this talk come from our collaborators, who are listed on the final slide.
 :::
 
 ## Cell types in functional imaging
@@ -94,11 +93,11 @@ enzyme. Three to five genes per round, one per colour, then strip and relabel.
 
 ## HCR in cleared tissue
 
-![](img/fn_hcr_5probe.png){.absolute .nostretch top="17%" left="2%" width="58%"}
+![](img/fn_hcr_5probe.png){.absolute .nostretch top="25%" left="2%" width="58%"}
 
-![](img/fn_hcr_xz500.png){.fragment .absolute .nostretch top="17%" left="63%" width="34%" fragment-index=1}
+![](img/fn_hcr_xz500.png){.fragment .absolute .nostretch top="30%" left="63%" width="34%" fragment-index=1}
 
-::: {.fragment .absolute top="61%" left="63%" width="34%" style="font-size: 0.6em;" fragment-index=1}
+::: {.fragment .absolute top="74%" left="63%" width="34%" style="font-size: 0.6em;" fragment-index=1}
 Side view (XZ) of a 500 µm cleared section.
 :::
 
@@ -111,7 +110,7 @@ full thickness. Our target is ~700 µm; 500 µm is what this figure shows.
 Why HCR for a service: days not weeks, a gene is a channel, probes are cheap to design, and quick to optimise.
 :::
 
-## In-vivo and ex-vivo fields of view {auto-animate=true}
+## Ex-vivo and in-vivo fields of view {auto-animate=true}
 
 ![](img/fn_fov_invivo_vol.png){.absolute .nostretch top="145px" left="40px" width="470px"}
 
@@ -124,7 +123,7 @@ from the registration, the nominal 2 µm step is not reliable). Right: one plane
 volume, about 250 µm below the pia, layer 2/3. 100 µm scale bar. That plane is what we have to find ex vivo.
 :::
 
-## In-vivo and ex-vivo fields of view {auto-animate=true}
+## Ex-vivo and in-vivo fields of view {auto-animate=true}
 
 ![](img/fn_fov_20x.png){data-id="fov20x" .absolute .nostretch top="421px" left="423px" width="107px"}
 
@@ -135,7 +134,7 @@ volume, about 250 µm below the pia, layer 2/3. 100 µm scale bar. That plane is
 After imaging, the brain is extracted and cleared. The 4x overview, 8 mm across, with two GFP injection sites.
 :::
 
-## In-vivo and ex-vivo fields of view {auto-animate=true}
+## Ex-vivo and in-vivo fields of view {auto-animate=true}
 
 ![](img/fn_fov_overview.png){data-id="fov4x" .absolute .nostretch top="95px" left="255px" width="540px" style="opacity: 0;"}
 
@@ -148,7 +147,7 @@ After imaging, the brain is extracted and cleared. The 4x overview, 8 mm across,
 The 20x confocal volume over the injection sites, a 2 x 2 tile stitch about 1.6 mm across.
 :::
 
-## In-vivo and ex-vivo fields of view {auto-animate=true}
+## Ex-vivo and in-vivo fields of view {auto-animate=true}
 
 ![](img/fn_fov_20x.png){data-id="fov20x" .absolute .nostretch top="105px" left="275px" width="500px" style="opacity: 0;"}
 
@@ -166,20 +165,20 @@ to the right 400 µm, at the right depth, at the right rotation.
 
 ## Finding candidate placements
 
-::: {.absolute top="17%" left="2%" width="96%"}
+::: {.absolute top="24%" left="2%" width="96%"}
 {{< include /slides/cartoons/_search.qmd >}}
 :::
 
 ::: {.notes}
 (~50 s)
 The same idea for the whole field. The ex-vivo image.
-Click: the in-vivo field, upright as it was imaged.
+Click: the in-vivo field, as it was imaged: upside down relative to the ex-vivo image.
 Click: transformed by one parameter set: a rotation, scale and depth stretch. One of two scores,
 PatchNCC on image texture or CellFFT on detected cells, compares it with the ex-vivo image at every translation: a map. Both are built so a
 densely expressed marker cannot win by being dense: they correct for local density and score the field in patches
 that each have to agree. This parameter set is wrong, and the map is flat.
 Click: one map per parameter set, so a grid of parameter sets; this map goes into its place.
-Click: another parameter set, the right one. Now the map has a strong peak, and it goes into its own place.
+Click: another parameter set, the right one, about 10° off upright. Now the map has a strong peak, and it goes into its own place.
 Click: repeat for every combination of rotation, scale and depth: a cube of score maps.
 Click: the cube can be searched in full, or restricted with priors, for example the expected rotation and scale range.
 Click: the best peaks become ranked candidates (697L: CellFFT scores).
@@ -244,4 +243,16 @@ its trace, and its expression across the gene panel, read from the colour as muc
 Click: the whole brain is also registered to an atlas with brainreg, part of BrainGlobe.
 Click: so every cell also gets its brain region: here V1, layer 1 for the shallowest cell and layers 2/3 below.
 Capacity target is about 300 brains a year.
+:::
+
+## Summary
+
+- We have developed an automated method for aligning multimodal in-vivo and ex-vivo data
+    - Validated across multiple sites
+- This will be set up as a service, with a target throughput of 200–300 brains per year
+    - Software and protocols will be openly available, with ease of set-up as a core design goal
+
+::: {.notes}
+Summary of the second part: automated in-vivo/ex-vivo alignment, validated across multiple sites, to be set up as a
+service, with software and protocols openly available and designed for easy set-up.
 :::
