@@ -3,34 +3,37 @@
 
 ## Processing multiphoton data 
 
-:::: {.columns style="align-items: flex-start;"}
-::: {.column width="21%"}
-![](img/external_figures/suite2p_sample_full.mp4){height="170px" autoplay="true" loop="true" muted="true"}
+<style>
+.reveal .processing-media .quarto-figure { margin: 0; }
+.reveal .processing-media figure > p {
+  display: flex;
+  height: 200px;
+  align-items: center;
+  justify-content: center;
+}
+.reveal .processing-media img,
+.reveal .processing-media video {
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  object-fit: contain;
+}
+</style>
 
-
-image acquisition
-:::
-
-::: {.column width="21%"}
-![](img/external_figures/suite2p_sample_registered_full.mp4){height="170px" autoplay="true" loop="true" muted="true"}
-
-
+:::: {.columns .processing-media style="align-items: flex-start;"}
+::: {.column width="28%"}
+![](img/external_figures/suite2p_sample_registered.mp4){height="200px" autoplay="true" loop="true" muted="true"}
 motion correction
 :::
 
-::: {.column width="22%"}
-```{=html}
-<p class="r-stack">
-  <img class="fragment fade-out" data-fragment-index="0" data-src="img/external_figures/suite2p_sample_segmentation.png" height="170" style="margin: 0 auto;" alt="Cropped segmentation">
-  <img class="fragment fade-in" data-fragment-index="0" data-src="img/external_figures/suite2p_sample_segmentation_full.png" height="170" style="margin: 0 auto;" alt="Full segmentation">
-</p>
-```
+::: {.column style="width: 28%"}
+![](img/external_figures/suite2p_sample_segmentation.png){height="200px" style="margin: 0;"}
 
 regions of interest
 :::
 
-::: {.column width="32%"}
-![](img/external_figures/traces.png){height="170px" style="margin: 0;"}
+::: {.column width="43%"}
+![](img/external_figures/traces.png){height="200px" style="margin: 0;"}
 
 fluorescence extraction
 :::
@@ -107,7 +110,7 @@ As NIU we have a successful track record of building software for research at a 
 ![](img/photon-mosaic_logo.png){height=200px alt-text="logo of the photon-mosaic project"}
 :::::
 
-::::: {.column width="70%" style="text-align: center;"}
+::::: {.column style="width: 70%; text-align: center;"}
 ![Sainsbury Wellcome Centre](img/swc_logo.png){height=45px style="width: 30%; object-fit: contain; margin: 0;"} ![International Brain Laboratory](img/ibl_logo.png){height=45px style="width: 30%; object-fit: contain; margin: 0;"} ![Allen Institute for Neural Dynamics](img/aind_logo.png){height=45px style="width: 30%; object-fit: contain; margin: 0;"}
 
 :::: {.columns style="text-align: center; font-size: 0.5em; align-items: flex-start; white-space: nowrap;"}
@@ -199,7 +202,7 @@ Functional imaging analysis software at a community level
 
 :::: {.columns style="display: flex; gap: 1em; align-items: center;"}
 ::: {.column style="width: 50%;"}
-![](img/external_figures/suite2p_sample_registered_full.mp4){width="100%" autoplay="false" loop="false" muted="true"}
+![](img/external_figures/suite2p_sample_registered.mp4){width="100%" autoplay="false" loop="false" muted="true"}
 :::
 
 ::: {.column style="width: 50%;"}
@@ -219,7 +222,7 @@ motion correction
 
 :::: {.columns style="display: flex; gap: 1em; align-items: center;"}
 ::: {.column style="width: 50%;"}
-![](img/external_figures/suite2p_sample_registered_full.mp4){width="100%" autoplay="false" loop="false" muted="true"}
+![](img/external_figures/suite2p_sample_registered.mp4){width="100%" autoplay="false" loop="false" muted="true"}
 :::
 
 ::: {.column style="width: 50%;"}
