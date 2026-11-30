@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/tabby.min.js"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-c2b08e7e9e4d0725d7c99c9a799ba6e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
+
+  <meta name="author" content="Alessandro Felder, Igor Tatarnikov">
+  <meta name="dcterms.date" content="2026-12-01">
+  <title>Analysis Platforms for Functional Imaging</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+      }
+    pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+    div.sourceCode
+      { color: #383a42;  }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #383a42; } /* Normal */
+    code span.al { color: #95da4c; background-color: #4d1f24; font-weight: bold; } /* Alert */
+    code span.an { color: #50a14f; } /* Annotation */
+    code span.at { color: #a626a4; } /* Attribute */
+    code span.bn { color: #986801; } /* BaseN */
+    code span.bu { color: #a626a4; } /* BuiltIn */
+    code span.cf { color: #a626a4; } /* ControlFlow */
+    code span.ch { color: #50a14f; } /* Char */
+    code span.cn { color: #986801; } /* Constant */
+    code span.co { color: #a0a1a7; font-style: italic; } /* Comment */
+    code span.cv { color: #e45649; font-style: italic; } /* CommentVar */
+    code span.do { color: #e45649; } /* Documentation */
+    code span.dt { color: #a626a4; } /* DataType */
+    code span.dv { color: #986801; } /* DecVal */
+    code span.er { color: #f44747; text-decoration: underline; } /* Error */
+    code span.ex { color: #4078f2; font-weight: bold; } /* Extension */
+    code span.fl { color: #986801; } /* Float */
+    code span.fu { color: #4078f2; } /* Function */
+    code span.im { color: #50a14f; } /* Import */
+    code span.in { color: #c45b00; } /* Information */
+    code span.kw { color: #a626a4; } /* Keyword */
+    code span.op { color: #a626a4; } /* Operator */
+    code span.ot { color: #27ae60; } /* Other */
+    code span.pp { color: #a626a4; } /* Preprocessor */
+    code span.re { color: #2980b9; background-color: #153042; } /* RegionMarker */
+    code span.sc { color: #0184bc; } /* SpecialChar */
+    code span.ss { color: #da4453; } /* SpecialString */
+    code span.st { color: #50a14f; } /* String */
+    code span.va { color: #e45649; } /* Variable */
+    code span.vs { color: #da4453; } /* VerbatimString */
+    code span.wa { color: #da4453; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-35358da0282c6aed65cf780a2fa28820.css">
+  <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-chalkboard/style.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" data-background-color="#FFFFFF" data-background-opacity="0.6" data-background-position="center" data-background-size="cover" class="quarto-title-block center">
+  <h1 class="title">Analysis Platforms for Functional Imaging</h1>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Alessandro Felder, Igor Tatarnikov
+</div>
+</div>
+</div>
+
+  <p class="date">2026-12-01</p>
+</section>
+<section id="neuroinformatics-unit-niu" class="slide level2 smaller">
+<h2>Neuroinformatics Unit (NIU)</h2>
+<style>
+.niu-team img { border-radius: 50%; }
+</style>
+<div class="columns niu-team" style="text-align: center; font-size: 0.5em; align-items: flex-start;">
+<div class="column" style="width:16.66%;">
+<p><img data-src="img/people/niu_adam_tyson.jpg" style="width: 90px; object-fit: cover; margin: 0;" height="90" alt="Adam Tyson"><br>
+Adam Tyson</p>
+<p><img data-src="img/people/niu_joe_ziminski.png" style="width: 90px; object-fit: cover; margin: 0;" height="90" alt="Joe Ziminski"><br>
+Joe Ziminski</p>
+</div><div class="column" style="width:16.66%;">
+<p><img data-src="img/people/niu_igor_tatarnikov.jpg" style="width: 90px; object-fit: cover; margin: 0;" height="90" alt="Igor Tatarnikov"><br>
+Igor Tatarnikov</p>
+<p><img data-src="img/people/niu_sofia_minano.png" style="width: 90px; object-fit: cover; margin: 0;" height="90" alt="Sofía Miñano"><br>
+Sofía Miñano</p>
+</div><div class="column" style="width:16.66%;">
+<p><img data-src="img/people/niu_alessandro_felder.png" style="width: 90px; object-fit: cover; margin: 0;" height="90" alt="Alessandro Felder"><br>
+Alessandro Felder</p>
+<p><img data-src="img/people/niu_niko_sirmpilatze.png" style="width: 90px; object-fit: cover; margin: 0;" height="90" alt="Niko Sirmpilatze"><br>
+Niko Sirmpilatze</p>
+</div><div class="column" style="width:16.66%;">
+<p><img data-src="img/people/niu_laura_porta.png" style="width: 90px; object-fit: cover; margin: 0;" height="90" alt="Laura Porta"><br>
+Laura Porta</p>
+<p><img data-src="img/people/niu_chris_halcrow.jpg" style="width: 90px; object-fit: cover; margin: 0;" height="90" alt="Chris Halcrow"><br>
+Chris Halcrow</p>
+</div><div class="column" style="width:16.66%;">
+<p><img data-src="img/people/niu_joanne_sheppard.jpg" style="width: 90px; object-fit: cover; margin: 0;" height="90" alt="Joanne Sheppard"><br>
+Joanne Sheppard</p>
+<p><img data-src="img/people/niu_james_tyrrell.jpg" style="width: 90px; object-fit: cover; margin: 0;" height="90" alt="James Tyrrell"><br>
+James Tyrrell</p>
+</div><div class="column" style="width:16.66%;">
+<p><img data-src="img/people/niu_chang_huan_lo.png" style="width: 90px; object-fit: cover; margin: 0;" height="90" alt="Chang Huan Lo"><br>
+Chang Huan Lo</p>
+<p><img data-src="img/people/niu_harry_carey.png" style="width: 90px; object-fit: cover; margin: 0;" height="90" alt="Harry Carey"><br>
+Harry Carey</p>
+</div></div>
+</section>
+<section id="neuroinformatics-unit-niu-1" class="slide level2">
+<h2>Neuroinformatics Unit (NIU)</h2>
+<p><img data-src="img/niu/overview.png" style="height:5in"></p>
+<aside class="notes">
+<p>I am Alessandro, this is Igor. We are part of the Neuroinformatics Unit based here at the Sainsbury Wellcome Centre and the Gatsby Unit. The Neuroinformatics Unit is a Research Software Engineering team, we make open-source software tools to analyse all kinds of systems neuroscience data, as well as for data management and for software development itself, and we’re very collaborative.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+<div class="footer">
+<p><a href="https://neuroinformatics.dev">https://neuroinformatics.dev</a></p>
+</div>
+</section>
+<section id="functional-imaging" class="slide level2">
+<h2>Functional imaging</h2>
+<p><img data-src="img/niu/focus-on-ophys.png" style="height:5in"></p>
+<aside class="notes">
+<p>So Igor and I like working with imaging data, and so we are lucky to be able to work on imaging-related software. We both work on our neuroanatomy tools, which include BrainGlobe, which you may have heard about, and we both also work with functional imaging data. We have close ties to the microscopy facility here, and Igor is actually shared between the NIU and the facility. He will talk to you about the functional imaging work he is doing with them later on. What I am going to focus on today is something called “photon-mosaic”, which is a collection of software tools to analyse functional imaging data in systems neuroscience.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="processing-multiphoton-data" class="slide level2">
+<h2>Processing multiphoton data</h2>
+<div class="columns" style="align-items: flex-start;">
+<div class="column" style="width:21%;">
+<p><video data-src="img/external_figures/suite2p_sample_full.mp4" autoplay="true" loop="true" muted="true" height="170" controls=""><a href="img/external_figures/suite2p_sample_full.mp4">Video</a></video></p>
+<p>image acquisition</p>
+</div><div class="column" style="width:21%;">
+<p><video data-src="img/external_figures/suite2p_sample_registered_full.mp4" autoplay="true" loop="true" muted="true" height="170" controls=""><a href="img/external_figures/suite2p_sample_registered_full.mp4">Video</a></video></p>
+<p>motion correction</p>
+</div><div class="column" style="width:22%;">
+<p class="r-stack">
+  <img class="fragment fade-out" data-fragment-index="0" data-src="img/external_figures/suite2p_sample_segmentation.png" height="170" style="margin: 0 auto;" alt="Cropped segmentation">
+  <img class="fragment fade-in" data-fragment-index="0" data-src="img/external_figures/suite2p_sample_segmentation_full.png" height="170" style="margin: 0 auto;" alt="Full segmentation">
+</p>
+<p>regions of interest</p>
+</div><div class="column" style="width:32%;">
+<p><img data-src="img/external_figures/traces.png" style="margin: 0;" height="170"></p>
+<p>fluorescence extraction</p>
+</div></div>
+<aside class="notes">
+<p>Multi-photon imaging is technique we can use to learn about what is going on in the brain, and making sense of this data requires good analysis tools.</p>
+<p>In an analysis pipeline, we would typically have these kind of steps in this sequence.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="processing-multiphoton-data-1" class="slide level2">
+<h2>Processing multiphoton data</h2>
+<div class="columns">
+<div class="column" style="width:33%;">
+<p><img data-src="img/suite2p_logo.png" data-alt-text="Suite2p logo" height="150"></p>
+<p>suite2p</p>
+</div><div class="column" style="width:33%;">
+<p><img data-src="img/caiman_logo.png" data-alt-text="CaImAn logo" height="220"></p>
+</div><div class="column" style="width:33%;">
+<p><img data-src="img/jupyter_logo.png" data-alt-text="Jupyter logo" height="220"></p>
+</div></div>
+<aside class="notes">
+<p>Existing open-source tools are great for standard experiments. They are not particularly modular or interoperable.</p>
+<p>Miscellaneous other tools and lab-specific scripts</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="advancing-multiphoton-imaging" class="slide level2 smaller">
+<h2>Advancing multiphoton imaging</h2>
+<ul>
+<li class="fragment">multi-day recordings</li>
+<li class="fragment">deeper in the brain</li>
+<li class="fragment">in freely moving animals</li>
+<li class="fragment">imaging at higher frequencies</li>
+<li class="fragment">volumetric imaging</li>
+<li class="fragment">larger fields of view</li>
+</ul>
+</section>
+<section>
+<section id="section" class="title-slide slide level1 center">
+<h1></h1>
+<p>To deal with this complexity, we need to coordinate analysis software at a community level.</p>
+<div style="font-size: 0.6em;">
+<ul>
+<li class="fragment">BrainGlobe (software for neuroanatomy): ~150 contributors</li>
+<li class="fragment"><code>movement</code> (software for behavioural video analysis): ~70 contributors</li>
+<li class="fragment">SpikeInterface (software for electrophysiology analysis): two core developers based at SWC</li>
+</ul>
+</div>
+<aside class="notes">
+<p>All of this has some problems. The tools are not interoperable with each other: if you use the registration algorithm from one, you are locked-into the segmentation step of the same tool. Work is duplicated, and the support for these tools could be better.</p>
+<p>So to adapt to our changing needs, we need to improve on this. Areas that could do with improvement are flexibility, guidance, performance, transparency, collaboration. And we can’t do this alone, we need feedback. So we see this more as a social problem rather than a technical problem.</p>
+<p>As NIU we have a successful track record of building software for research at a community level.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="photon-mosaic" class="slide level2">
+<h2><code>photon-mosaic</code></h2>
+<div class="columns" style="display: flex; gap: 1em;">
+<div class="column" style="width: 30%; display: flex; justify-content: center; align-items: center;">
+<p><img data-src="img/photon-mosaic_logo.png" data-alt-text="logo of the photon-mosaic project" height="200"></p>
+</div><div class="column" style="text-align: center;">
+<p><img data-src="img/swc_logo.png" style="width: 30%; object-fit: contain; margin: 0;" height="45" alt="Sainsbury Wellcome Centre"> <img data-src="img/ibl_logo.png" style="width: 30%; object-fit: contain; margin: 0;" height="45" alt="International Brain Laboratory"> <img data-src="img/aind_logo.png" style="width: 30%; object-fit: contain; margin: 0;" height="45" alt="Allen Institute for Neural Dynamics"></p>
+<div class="columns" style="text-align: center; font-size: 0.5em; align-items: flex-start; white-space: nowrap;">
+<div class="column" style="width:25%;">
+<p><img data-src="img/people/niu_alessandro_felder.png" style="width: 80px; object-fit: cover; border-radius: 50%; margin: 0;" height="80" alt="Alessandro Felder"><br>
+Alessandro<br>
+Felder</p>
+<p><img data-src="img/people/arielle_leon.png" style="width: 80px; object-fit: cover; border-radius: 50%; margin: 0;" height="80" alt="Arielle Leon"><br>
+Arielle<br>
+Leon</p>
+</div><div class="column" style="width:25%;">
+<p><img data-src="img/people/niu_laura_porta.png" style="width: 80px; object-fit: cover; border-radius: 50%; margin: 0;" height="80" alt="Laura Porta"><br>
+Laura<br>
+Porta</p>
+<p><img data-src="img/people/alessio_buccino.png" style="width: 80px; object-fit: cover; border-radius: 50%; margin: 0;" height="80" alt="Alessio Buccino"><br>
+Alessio<br>
+Buccino</p>
+</div><div class="column" style="width:25%;">
+<p><img data-src="img/people/niu_joanne_sheppard.jpg" style="width: 80px; object-fit: cover; border-radius: 50%; margin: 0;" height="80" alt="Joanne Sheppard"><br>
+Joanne<br>
+Sheppard</p>
+<p><img data-src="img/people/johannes_friedrich.png" style="width: 80px; object-fit: cover; border-radius: 50%; margin: 0;" height="80" alt="Johannes Friedrich"><br>
+Johannes<br>
+Friedrich</p>
+</div><div class="column" style="width:25%;">
+<p><img data-src="img/people/georg_raiser.png" style="width: 80px; object-fit: cover; border-radius: 50%; margin: 0;" height="80" alt="Georg Raiser"><br>
+Georg<br>
+Raiser</p>
+<p><img data-src="img/people/sean_mcculloch.png" style="width: 80px; object-fit: cover; border-radius: 50%; margin: 0;" height="80" alt="Sean McCulloch"><br>
+Sean<br>
+McCulloch</p>
+</div></div>
+</div></div>
+<p>Functional imaging analysis software at a community level</p>
+</section>
+
+<section id="photon-mosaic-design-principles" class="slide level2">
+<h2><code>photon-mosaic</code>: Design principles</h2>
+<div class="columns" style="display: flex; gap: 1em;">
+<div class="column" style="width: 30%; display: flex; justify-content: center; align-items: center;">
+<p><img data-src="img/photon-mosaic_logo.png" data-alt-text="logo of the photon-mosaic project" height="200"></p>
+</div><div class="column" style="width:70%;">
+<ul>
+<li>flexibility</li>
+<li>simplicity</li>
+<li>performance</li>
+</ul>
+</div></div>
+</section>
+<section id="photon-mosaic-implementation" class="slide level2">
+<h2><code>photon-mosaic</code>: Implementation</h2>
+
+<img data-src="img/framework_schematic.png" class="r-stretch"><ul>
+<li class="fragment">Python library: one function per step</li>
+<li class="fragment">Pipeline: configure and run on the compute cluster with one command</li>
+</ul>
+</section>
+<section id="flexibility" class="slide level2">
+<h2>Flexibility</h2>
+<div class="columns" style="display: flex; gap: 1em; align-items: center;">
+<div class="column" style="width: 50%;">
+<p><video data-src="img/external_figures/suite2p_sample_registered_full.mp4" style="width:100.0%" autoplay="false" loop="false" muted="true" controls=""><a href="img/external_figures/suite2p_sample_registered_full.mp4">Video</a></video></p>
+</div><div class="column" style="width: 50%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-code-line-numbers="3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="" aria-label="1"></a>motion <span class="op">=</span> compute_motion(</span>
+<span id="cb1-2"><a href="" aria-label="2"></a>    imaging<span class="op">=</span>imaging, </span>
+<span id="cb1-3"><a href="" aria-label="3"></a>    method<span class="op">=</span><span class="st">"suite2p"</span>)</span>
+<span id="cb1-4"><a href="" aria-label="4"></a>registered_imaging <span class="op">=</span> register_motion(</span>
+<span id="cb1-5"><a href="" aria-label="5"></a>    imaging<span class="op">=</span>imaging, </span>
+<span id="cb1-6"><a href="" aria-label="6"></a>    motion<span class="op">=</span>motion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>motion correction</p>
+</div></div>
+</section>
+<section id="flexibility-1" class="slide level2">
+<h2>Flexibility</h2>
+<div class="columns" style="display: flex; gap: 1em; align-items: center;">
+<div class="column" style="width: 50%;">
+<p><video data-src="img/external_figures/suite2p_sample_registered_full.mp4" style="width:100.0%" autoplay="false" loop="false" muted="true" controls=""><a href="img/external_figures/suite2p_sample_registered_full.mp4">Video</a></video></p>
+</div><div class="column" style="width: 50%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-code-line-numbers="3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="" aria-label="1"></a>motion <span class="op">=</span> compute_motion(</span>
+<span id="cb2-2"><a href="" aria-label="2"></a>    imaging<span class="op">=</span>imaging, </span>
+<span id="cb2-3"><a href="" aria-label="3"></a>    method<span class="op">=</span><span class="st">"normcorre"</span>)</span>
+<span id="cb2-4"><a href="" aria-label="4"></a>registered_imaging <span class="op">=</span> register_motion(</span>
+<span id="cb2-5"><a href="" aria-label="5"></a>    imaging<span class="op">=</span>imaging, </span>
+<span id="cb2-6"><a href="" aria-label="6"></a>    motion<span class="op">=</span>motion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>motion correction</p>
+</div></div>
+</section>
+<section id="simplicity" class="slide level2">
+<h2>Simplicity</h2>
+<div class="columns" style="display: flex; gap: 1em; align-items: center;">
+<div class="column" style="width: 50%;">
+<p><img data-src="img/external_figures/suite2p_sample_segmentation.png" style="width:100.0%"></p>
+</div><div class="column" style="width: 50%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="" aria-label="1"></a>segmented_rois <span class="op">=</span> run_segmentation(</span>
+<span id="cb3-2"><a href="" aria-label="2"></a>    registered_imaging,</span>
+<span id="cb3-3"><a href="" aria-label="3"></a>    method<span class="op">=</span><span class="st">"suite2p"</span>,</span>
+<span id="cb3-4"><a href="" aria-label="4"></a>    algorithm<span class="op">=</span><span class="st">"cellpose"</span>,</span>
+<span id="cb3-5"><a href="" aria-label="5"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>segmentation</p>
+</div></div>
+</section>
+<section id="simplicity-1" class="slide level2 smaller">
+<h2>Simplicity</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="font-size: 2em;"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="" aria-label="1"></a>photon<span class="op">-</span>mosaic<span class="op">-</span>pipeline <span class="op">--</span>config config.yaml</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li class="fragment">Edit the default configuration file</li>
+<li class="fragment">Run on many files with a single command</li>
+</ul>
+</section>
+<section id="performance" class="slide level2 smaller">
+<h2>Performance</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="font-size: 2em;"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="" aria-label="1"></a>photon<span class="op">-</span>mosaic<span class="op">-</span>pipeline <span class="op">--</span>config config.yaml <span class="op">--</span>jobs <span class="dv">5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li class="fragment">Distribute across compute jobs</li>
+<li class="fragment">Re-runs only required parts of pipeline</li>
+</ul>
+</section></section>
+<section id="section-1" class="title-slide slide level1 center">
+<h1></h1>
+<p>To deal with the complexity of functional imaging data, we need to coordinate analysis software at a community level.</p>
+</section>
+
+<section>
+<section id="get-involved" class="title-slide slide level1 center">
+<h1>Get involved!</h1>
+<style>
+.link-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  margin-right: 0.3em;
+}
+</style>
+<p><a href="https://photon-mosaic.org"><svg class="link-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="10"></circle><ellipse cx="12" cy="12" rx="4.5" ry="10"></ellipse><path d="M2 12h20M4 6.5h16M4 17.5h16"></path></svg>photon-mosaic.org</a></p>
+<p><a href="https://neuroinformatics.zulipchat.com"><svg class="link-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"></path></svg>neuroinformatics.zulipchat.com</a></p>
+<p><a href="https://github.com/photon-mosaic"><svg class="link-icon" viewbox="0 0 32 32" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M16 0C7.16 0 0 7.16 0 16C0 23.08 4.58 29.06 10.94 31.18C11.74 31.32 12.04 30.84 12.04 30.42C12.04 30.04 12.02 28.78 12.02 27.44C8 28.18 6.96 26.46 6.64 25.56C6.46 25.1 5.68 23.68 5 23.3C4.44 23 3.64 22.26 4.98 22.24C6.24 22.22 7.14 23.4 7.44 23.88C8.88 26.3 11.18 25.62 12.1 25.2C12.24 24.16 12.66 23.46 13.12 23.06C9.56 22.66 5.84 21.28 5.84 15.16C5.84 13.42 6.46 11.98 7.48 10.86C7.32 10.46 6.76 8.82 7.64 6.62C7.64 6.62 8.98 6.2 12.04 8.26C13.32 7.9 14.68 7.72 16.04 7.72C17.4 7.72 18.76 7.9 20.04 8.26C23.1 6.18 24.44 6.62 24.44 6.62C25.32 8.82 24.76 10.46 24.6 10.86C25.62 11.98 26.24 13.4 26.24 15.16C26.24 21.3 22.5 22.66 18.94 23.06C19.52 23.56 20.02 24.52 20.02 26.02C20.02 28.16 20 29.88 20 30.42C20 30.84 20.3 31.34 21.1 31.18C27.42 29.06 32 23.06 32 16C32 7.16 24.84 0 16 0V0Z"></path></svg>github.com/photon-mosaic</a></p>
+<p><span style="font-size: 0.8em;">Acknowledgments: Sumiya Kuroda, Sandra Reinert, Jerome Lecoq, Adam Charles, Florian Steenbergen</span></p>
+</section>
+
+
+
+
+<section id="advanced-microscopy-facility-amf" class="slide level2">
+<h2>Advanced Microscopy Facility (AMF)</h2>
+<div style="display:flex; justify-content:space-between; gap:2%; margin-top:0.2em;"><div style="text-align:center; width:31%;"><img src="img/amf/3d_rat_brain.jpg" style="width:100%; height:150px; object-fit:cover; margin:0; border-radius:4px;"><div style="font-size:0.55em; line-height:1.25; margin-top:4px;"><b>Whole-brain imaging</b><br><span style="color:#6b6b6b;">BrainSaw, mesoSPIM</span></div></div><div style="text-align:center; width:31%;"><img src="img/amf/omics_labelling.jpg" style="width:100%; height:150px; object-fit:cover; margin:0; border-radius:4px;"><div style="font-size:0.55em; line-height:1.25; margin-top:4px;"><b>Histology and transcriptomics</b><br><span style="color:#6b6b6b;">slide scanner, confocals</span></div></div><div style="text-align:center; width:31%;"><img src="img/amf/reso_align.jpg" style="width:100%; height:150px; object-fit:cover; margin:0; border-radius:4px;"><div style="font-size:0.55em; line-height:1.25; margin-top:4px;"><b>In vivo imaging support</b><br><span style="color:#6b6b6b;">20+ imaging rigs</span></div></div></div>
+<div style="display:flex; justify-content:center; gap:6%; margin-top:0.9em;"><div style="text-align:center; width:13.5%;"><img src="img/amf/rob_campbell.jpg" style="width:95px; height:95px; border-radius:50%; object-fit:cover; margin:0;"><div style="font-size:0.44em; line-height:1.2; margin-top:4px; white-space:nowrap;">Rob Campbell<br><span style="color:#6b6b6b;">Head of facility</span></div></div><div style="text-align:center; width:13.5%;"><img src="img/amf/peter_gordon.jpg" style="width:95px; height:95px; border-radius:50%; object-fit:cover; margin:0;"><div style="font-size:0.44em; line-height:1.2; margin-top:4px; white-space:nowrap;">Peter Gordon<br><span style="color:#6b6b6b;">Microscopy</span></div></div><div style="text-align:center; width:13.5%;"><img src="img/amf/jessica_broni-tabi.jpg" style="width:95px; height:95px; border-radius:50%; object-fit:cover; margin:0;"><div style="font-size:0.44em; line-height:1.2; margin-top:4px; white-space:nowrap;">Jessica Broni-Tabi<br><span style="color:#6b6b6b;">Histology</span></div></div><div style="text-align:center; width:13.5%;"><img src="img/amf/isabell_whiteley.jpg" style="width:95px; height:95px; border-radius:50%; object-fit:cover; margin:0;"><div style="font-size:0.44em; line-height:1.2; margin-top:4px; white-space:nowrap;">Isabell Whiteley<br><span style="color:#6b6b6b;">In vivo imaging</span></div></div></div>
+<div style="font-size:0.55em; margin-top:0.9em;"><b>Collaborators</b><br>Sandra&nbsp;Reinert, Sumiya&nbsp;Kuroda, Inês&nbsp;Sebti, Sarah&nbsp;Elnozahy, Takahiro&nbsp;Kanamori, Maxwell&nbsp;Shinn, Brant&nbsp;Yin, Shi&nbsp;Ying&nbsp;Tor, Jung&nbsp;Soo&nbsp;Kim, Adil&nbsp;Khan, Petr&nbsp;Znamenskiy, Kenneth&nbsp;Harris, Sonja&nbsp;Hofer, Tom&nbsp;Mrsic-Flogel</div>
+<div class="footer">
+<p><a href="https://swcmicroscopy.com">swcmicroscopy.com</a></p>
+</div>
+<aside class="notes">
+<p>(~25 s) Handover from Alessandro. I’m shared between the NIU and the Advanced Microscopy Facility. The facility runs whole-brain imaging on BrainSaw and the mesoSPIM, histology and spatial transcriptomics, and technical support for more than 20 in-vivo imaging rigs. photon-mosaic gives you clean traces from every recorded cell; this part is about what those cells are, and it sits right where the facility’s histology and in-vivo work meet. The data in this talk come from our collaborators, listed at the bottom.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="cell-types-in-functional-imaging" class="slide level2">
+<h2>Cell types in functional imaging</h2>
+<div class="absolute" style="font-size: 0.75em;top: 24%; left: 3%; width: 25%; ">
+<p><strong>Current</strong><br><span style="color: #6b6b6b;">activity of all cells, cell type unknown</span></p>
+</div>
+<p><img data-src="img/fn_open_today.png" class="absolute nostretch" style="top: 16%; left: 30%; width: 62%; "></p>
+<div class="fragment absolute" data-fragment-index="1" style="top: 336px; left: 584px; width: 36px; ">
+<svg viewbox="0 0 36 52" width="36" height="52" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+<rect x="11" y="0" width="14" height="27" fill="#014e80"></rect><path d="M0,25 L36,25 L18,52 z" fill="#014e80"></path></svg>
+</div>
+<div class="fragment absolute" style="font-size: 0.75em;top: 64%; left: 3%; width: 25%; " data-fragment-index="1">
+<p>Proposed<br><span style="color: #6b6b6b;">cell-type labels for the recorded cells</span></p>
+</div>
+<p><img data-src="img/fn_open_proposed.png" class="fragment absolute nostretch" style="top: 56%; left: 30%; width: 62%; " data-fragment-index="1"></p>
+<aside class="notes">
+<p>(~50 s) Top row, how it is done today. Alessandro showed how photon-mosaic turns imaging movies into traces: hundreds to thousands of neurons per animal, each with a time course. Every cell is grey: we know what it did, not what it is. What it does not give us is what those neurons are. Different classes, PV, SST, VIP, LAMP5, SNCG, IT and PT projection neurons, do different computational jobs, and in the raw data they are mixed together. Transgenic lines give one class per animal. We want several classes in the same animal, after the experiment is done, without changing how the researcher runs it. Click: the proposal. The same cells, each given a type after the experiment, and the traces split by class. The idea: add a shallow layer of transcriptomics. Not a full atlas, a panel of a few dozen genes, enough to sort the recorded cells into the main classes.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="pipeline-overview" class="slide level2">
+<h2>Pipeline overview</h2>
+<p><img data-src="img/summary_fig_panel1_img.png" class="fragment absolute nostretch" style="top: 14%; left: 2%; width: 46%; "></p>
+<p><img data-src="img/summary_fig_panel2_img.png" class="fragment absolute nostretch" style="top: 47%; left: 5%; width: 40%; "></p>
+<p><img data-src="img/summary_fig_panel3_img.png" class="fragment absolute nostretch" style="top: 14%; right: 3%; width: 42%; "></p>
+<p><img data-src="img/summary_fig_panel5_img.png" class="fragment absolute nostretch" style="top: 46%; right: 2%; width: 44%; "></p>
+<aside class="notes">
+<p>(~1 min) 1. The researcher records as usual and adds one high resolution in-vivo z-stack of the site. 2. They send us the fixed brain. We cut a single ~700 µm slab tangential to the imaging plane, clear it, and label it with HCR: about 24 genes over 4 rounds, with DAPI to link rounds and GCaMP to link back to the in-vivo data. 3. Register ex vivo to in vivo. (Mention: we curate the cell matches before handing back.) 4. The researcher gets their functional responses split by class. One thick slab, not dozens of thin sections, is the key design choice: no section-to-section alignment, small data, and one confocal volume per round. Target turnaround is one week per brain.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="hybridisation-chain-reaction-hcr" class="slide level2">
+<h2>Hybridisation chain reaction (HCR)</h2>
+<p><img data-src="img/fn_hcr_step1.png" class="absolute nostretch" style="top: 30%; left: 5%; width: 90%; "></p>
+<p><img data-src="img/fn_hcr_step2-4.png" class="fragment absolute nostretch" style="top: 30%; left: 5%; width: 90%; "></p>
+<div class="footer">
+<p><a href="https://doi.org/10.1007/s42995-021-00098-8">Jia, Z., Dong, Y., Xu, H. et al.&nbsp;Mar Life Sci Technol 3, 529–541 (2021)</a></p>
+</div>
+<aside class="notes">
+<p>(~25 s) Hybridisation chain reaction. An initiator probe binds the target mRNA (I). Click: fluorescent hairpins A and B open on the initiator in turn and polymerise (II–IV), so each transcript is amplified about a hundredfold with no enzyme. Three to five genes per round, one per colour, then strip and relabel.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="hcr-in-cleared-tissue" class="slide level2">
+<h2>HCR in cleared tissue</h2>
+<p><img data-src="img/fn_hcr_5probe.png" class="absolute nostretch" style="top: 17%; left: 2%; width: 58%; "></p>
+<p><img data-src="img/fn_hcr_xz500.png" class="fragment absolute nostretch" style="top: 17%; left: 63%; width: 34%; " data-fragment-index="1"></p>
+<div class="fragment absolute" style="font-size: 0.6em;top: 61%; left: 63%; width: 34%; " data-fragment-index="1">
+<p>Side view (XZ) of a 500 µm cleared section.</p>
+</div>
+<aside class="notes">
+<p>(~25 s) One round, five probes, 50 µm projection, 100 µm scale bars. PV, SST, VIP, SNCG and LAMP5, the five main interneuron classes, each a single channel. Click: depth. A side view through a 500 µm cleared slab labelled for SST: cells are labelled through the full thickness. Our target is ~700 µm; 500 µm is what this figure shows. Why HCR for a service: days not weeks, a gene is a channel, probes are cheap to design, and quick to optimise.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="in-vivo-and-ex-vivo-fields-of-view" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">In-vivo and ex-vivo fields of view</h2>
+<p><img data-src="img/fn_fov_invivo_vol.png" class="absolute nostretch" style="top: 145px; left: 40px; width: 470px; "></p>
+<p><img data-src="img/fn_fov_invivo.png" class="absolute nostretch" style="top: 105px; left: 550px; width: 470px; "></p>
+<aside class="notes">
+<p>(~15 s) We start in vivo. Dataset 697L: a two-photon volume, 350 x 370 µm across and about 300 µm deep (350 slices; depth from the registration, the nominal 2 µm step is not reliable). Right: one plane from it, the orange line on the volume, about 250 µm below the pia, layer 2/3. 100 µm scale bar. That plane is what we have to find ex vivo.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="in-vivo-and-ex-vivo-fields-of-view-1" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">In-vivo and ex-vivo fields of view</h2>
+<p><img data-src="img/fn_fov_20x.png" class="absolute nostretch" style="top: 421px; left: 423px; width: 107px; " data-id="fov20x"></p>
+<p><img data-src="img/fn_fov_overview.png" class="absolute nostretch" style="top: 95px; left: 255px; width: 540px; " data-id="fov4x"></p>
+<aside class="notes">
+<p>(~10 s) After imaging, the brain is extracted and cleared. The 4x overview, 8 mm across, with two GFP injection sites.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="in-vivo-and-ex-vivo-fields-of-view-2" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">In-vivo and ex-vivo fields of view</h2>
+<p><img data-src="img/fn_fov_overview.png" class="absolute nostretch" style="opacity: 0;top: 95px; left: 255px; width: 540px; " data-id="fov4x"></p>
+<p><img data-src="img/fn_fov_20x.png" class="absolute nostretch" style="top: 105px; left: 275px; width: 500px; " data-id="fov20x"></p>
+<p><img data-src="img/fn_fov_bolus.png" class="absolute nostretch" style="opacity: 0;top: 155px; left: 544px; width: 230px; " data-id="fovbolus"></p>
+<aside class="notes">
+<p>(~10 s) The 20x confocal volume over the injection sites, a 2 x 2 tile stitch about 1.6 mm across.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="in-vivo-and-ex-vivo-fields-of-view-3" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">In-vivo and ex-vivo fields of view</h2>
+<p><img data-src="img/fn_fov_20x.png" class="absolute nostretch" style="opacity: 0;top: 105px; left: 275px; width: 500px; " data-id="fov20x"></p>
+<p><img data-src="img/fn_fov_bolus.png" class="absolute nostretch" style="top: 105px; left: 30px; width: 500px; " data-id="fovbolus"></p>
+<p><img data-src="img/fn_fov_invivo.png" class="fragment absolute nostretch" style="top: 105px; left: 550px; width: 470px; "></p>
+<aside class="notes">
+<p>(~25 s) Zoom onto the right bolus: about 740 µm across, at half the in-vivo magnification (200 µm bar here, 100 µm on the in-vivo plane, the same length on screen). Click: the in-vivo plane beside it. A surface landmark gets you to the right injection site. It does not get you to the right 400 µm, at the right depth, at the right rotation.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="finding-candidate-placements" class="slide level2">
+<h2>Finding candidate placements</h2>
+<div class="absolute" style="top: 17%; left: 2%; width: 96%; ">
+<svg viewbox="0 20 1000 420" width="100%" xmlns="http://www.w3.org/2000/svg" style="overflow: visible;">
+<defs>
+<marker id="so-arr" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse">
+  <path d="M0,0 L10,5 L0,10 z" fill="#6b6b6b"></path></marker>
+<marker id="so-arrw" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="5" markerheight="5" orient="auto-start-reverse">
+  <path d="M0,0 L10,5 L0,10 z" fill="#7fe3f5"></path></marker>
+<radialgradient id="so-hot"><stop offset="0" stop-color="#fffbe6"></stop><stop offset="0.35" stop-color="#ffd24d"></stop>
+  <stop offset="0.7" stop-color="#e8590c" stop-opacity="0.6"></stop><stop offset="1" stop-color="#e8590c" stop-opacity="0"></stop></radialgradient>
+<filter id="so-blur" x="-50%" y="-50%" width="200%" height="200%"><fegaussianblur stddeviation="2.2"></fegaussianblur></filter>
+</defs>
+<style>.reveal .slides section .fragment.custom.so-tilt, .reveal .slides section .fragment.custom.so-untilt{opacity: 1; visibility: inherit;}.so-body {transition: transform 0.9s ease;}.so-tilt.visible .so-body {transform: rotate(35deg);}.so-tilt.visible .so-untilt.visible .so-body {transform: rotate(0deg);}</style>
+<rect x="10" y="80" width="180" height="180" fill="#0b0c10" rx="4"></rect><circle cx="120.0" cy="233.6" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="144.1" cy="126.0" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="68.0" cy="229.8" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="20.8" cy="221.4" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="147.5" cy="164.9" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="68.5" cy="134.5" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="60.8" cy="161.2" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="100.7" cy="178.6" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="179.3" cy="216.8" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="119.5" cy="248.2" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="54.4" cy="115.6" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="118.0" cy="97.0" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="25.7" cy="172.4" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="94.6" cy="236.7" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="120.7" cy="172.3" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="99.5" cy="129.6" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="21.9" cy="120.8" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="130.7" cy="122.1" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="79.1" cy="90.6" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="152.8" cy="114.7" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="62.8" cy="230.9" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="101.6" cy="225.5" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="122.4" cy="208.7" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="34.6" cy="176.6" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="101.2" cy="229.4" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="77.8" cy="185.7" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="29.5" cy="152.0" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="71.7" cy="114.0" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="150.6" cy="150.7" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="176.6" cy="184.4" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="116.8" cy="192.1" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="128.2" cy="114.1" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="90.5" cy="128.3" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="84.4" cy="105.5" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="174.9" cy="124.4" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="127.5" cy="138.1" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="159.9" cy="196.0" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="41.1" cy="225.2" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="171.2" cy="234.6" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="111.2" cy="113.3" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="50.8" cy="238.5" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="108.4" cy="118.9" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="161.4" cy="192.7" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="111.2" cy="150.2" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="85.8" cy="128.3" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="26.1" cy="230.2" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="94.8" cy="177.6" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="71.5" cy="210.2" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="24.0" cy="149.5" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="24.9" cy="109.7" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="174.7" cy="195.2" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="88.5" cy="173.8" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="159.6" cy="145.1" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="114.4" cy="199.4" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="76.9" cy="173.1" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="143.9" cy="136.6" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="154.1" cy="112.3" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="145.7" cy="127.3" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="132.0" cy="130.4" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="134.8" cy="140.4" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="149.5" cy="128.1" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="138.5" cy="125.1" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="118.8" cy="111.0" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="151.9" cy="97.0" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="158.7" cy="102.4" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="157.4" cy="115.0" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="157.7" cy="128.6" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="125.3" cy="144.3" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="167.0" cy="125.9" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="143.0" cy="124.6" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="133.1" cy="142.2" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="139.2" cy="126.1" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="135.7" cy="118.0" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="128.9" cy="144.4" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="144.6" cy="140.3" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="147.0" cy="117.1" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="142.2" cy="119.0" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="146.9" cy="121.5" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="142.6" cy="107.5" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="135.5" cy="150.0" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="137.4" cy="112.0" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="151.5" cy="146.5" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="126.4" cy="123.9" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="138.0" cy="102.1" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="157.1" cy="126.5" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="147.8" cy="116.3" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="153.2" cy="119.2" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="88.7" cy="215.1" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="87.2" cy="182.8" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="95.6" cy="214.5" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="94.0" cy="201.7" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="95.7" cy="179.7" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="55.0" cy="178.5" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><circle cx="65.2" cy="189.0" r="4" fill="#19e3ff" opacity="0.85" filter="url(#so-blur)"></circle><text x="100.0" y="286.0" font-size="16" fill="#6b6b6b" text-anchor="middle" font-weight="normal" style="font-family: inherit;">ex vivo</text>
+<g class="fragment" data-fragment-index="1"><g class="fragment custom so-tilt" data-fragment-index="2"><g class="fragment custom so-untilt" data-fragment-index="4"><g class="so-body" style="transform-origin: 240.0px 170.0px;"><rect x="204" y="134.0" width="72" height="72" fill="#0b0c10" rx="3"></rect><circle cx="266.8" cy="145.5" r="4" fill="#ff36d9" filter="url(#so-blur)"></circle><circle cx="267.7" cy="197.7" r="4" fill="#ff36d9" filter="url(#so-blur)"></circle><circle cx="241.3" cy="153.5" r="4" fill="#ff36d9" filter="url(#so-blur)"></circle><circle cx="260.3" cy="144.5" r="4" fill="#ff36d9" filter="url(#so-blur)"></circle><circle cx="234.4" cy="180.7" r="4" fill="#ff36d9" filter="url(#so-blur)"></circle><circle cx="253.2" cy="140.2" r="4" fill="#ff36d9" filter="url(#so-blur)"></circle><circle cx="253.5" cy="186.1" r="4" fill="#ff36d9" filter="url(#so-blur)"></circle><circle cx="251.8" cy="150.2" r="4" fill="#ff36d9" filter="url(#so-blur)"></circle><circle cx="261.1" cy="185.4" r="4" fill="#ff36d9" filter="url(#so-blur)"></circle><circle cx="259.3" cy="171.2" r="4" fill="#ff36d9" filter="url(#so-blur)"></circle><circle cx="261.2" cy="146.8" r="4" fill="#ff36d9" filter="url(#so-blur)"></circle><circle cx="216.0" cy="145.5" r="4" fill="#ff36d9" filter="url(#so-blur)"></circle><circle cx="227.4" cy="157.1" r="4" fill="#ff36d9" filter="url(#so-blur)"></circle></g></g></g><text x="240.0" y="286.0" font-size="16" fill="#6b6b6b" text-anchor="middle" font-weight="normal" style="font-family: inherit;">in vivo</text></g>
+<g class="fragment" data-fragment-index="3"><rect x="618" y="80" width="146" height="146" fill="white" stroke="#d9d9d9" rx="3"></rect><rect x="621" y="83" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="657" y="83" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="693" y="83" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="729" y="83" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="621" y="119" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="657" y="119" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="693" y="119" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="729" y="119" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="621" y="155" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="657" y="155" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="693" y="155" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="729" y="155" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="621" y="191" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="657" y="191" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="693" y="191" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="729" y="191" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect></g>
+<g class="fragment" data-fragment-index="5"><rect x="621" y="83" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="639.0" cy="91.5" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="633.0" cy="99.9" r="4.0" fill="url(#so-hot)" opacity="0.29"></circle><rect x="657" y="83" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="682.8" cy="99.9" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="675.3" cy="92.9" r="4.2" fill="url(#so-hot)" opacity="0.35"></circle><rect x="693" y="83" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="702.1" cy="100.7" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="713.0" cy="101.0" r="4.5" fill="url(#so-hot)" opacity="0.40"></circle><rect x="729" y="83" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="752.9" cy="88.9" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="739.1" cy="102.9" r="4.8" fill="url(#so-hot)" opacity="0.47"></circle><rect x="621" y="119" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="639.8" cy="141.7" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="634.9" cy="132.7" r="4.1" fill="url(#so-hot)" opacity="0.31"></circle><rect x="657" y="119" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="664.7" cy="141.0" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="670.6" cy="139.6" r="4.6" fill="url(#so-hot)" opacity="0.44"></circle><rect x="693" y="119" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="712.1" cy="137.4" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="713.9" cy="131.1" r="4.5" fill="url(#so-hot)" opacity="0.40"></circle><rect x="729" y="119" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="752.3" cy="141.8" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="739.8" cy="137.1" r="4.5" fill="url(#so-hot)" opacity="0.41"></circle><rect x="621" y="155" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="645.8" cy="163.4" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="634.8" cy="173.8" r="4.7" fill="url(#so-hot)" opacity="0.45"></circle><rect x="657" y="155" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="674.4" cy="181.0" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="666.9" cy="172.9" r="4.2" fill="url(#so-hot)" opacity="0.33"></circle><rect x="693" y="155" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="712.5" cy="162.1" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="707.5" cy="167.8" r="4.4" fill="url(#so-hot)" opacity="0.37"></circle><rect x="729" y="155" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="752.4" cy="168.2" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="743.5" cy="166.3" r="4.5" fill="url(#so-hot)" opacity="0.41"></circle><rect x="621" y="191" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="631.3" cy="203.2" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="635.4" cy="207.5" r="4.2" fill="url(#so-hot)" opacity="0.33"></circle><rect x="657" y="191" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="674.8" cy="202.5" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="672.5" cy="201.6" r="4.6" fill="url(#so-hot)" opacity="0.43"></circle><rect x="693" y="191" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="700.8" cy="198.7" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="703.6" cy="210.4" r="4.1" fill="url(#so-hot)" opacity="0.31"></circle><rect x="729" y="191" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="740.7" cy="214.5" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="739.6" cy="212.2" r="4.2" fill="url(#so-hot)" opacity="0.34"></circle></g>
+<g class="fragment" data-fragment-index="3"><rect x="601" y="95" width="146" height="146" fill="white" stroke="#d9d9d9" rx="3"></rect><rect x="604" y="98" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="640" y="98" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="676" y="98" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="712" y="98" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="604" y="134" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="640" y="134" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="676" y="134" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="712" y="134" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="604" y="170" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="640" y="170" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="676" y="170" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="712" y="170" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="604" y="206" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="640" y="206" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="676" y="206" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="712" y="206" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect></g>
+<g class="fragment" data-fragment-index="5"><rect x="604" y="98" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="628.6" cy="111.2" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="621.5" cy="110.0" r="4.3" fill="url(#so-hot)" opacity="0.37"></circle><rect x="640" y="98" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="662.2" cy="121.3" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="658.7" cy="108.8" r="4.6" fill="url(#so-hot)" opacity="0.42"></circle><rect x="676" y="98" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="692.4" cy="119.8" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="694.2" cy="112.3" r="4.1" fill="url(#so-hot)" opacity="0.30"></circle><rect x="712" y="98" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="733.6" cy="122.9" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="724.0" cy="111.0" r="4.4" fill="url(#so-hot)" opacity="0.39"></circle><rect x="604" y="134" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="623.2" cy="154.9" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="615.2" cy="146.0" r="4.6" fill="url(#so-hot)" opacity="0.44"></circle><rect x="640" y="134" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="662.2" cy="147.6" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="662.4" cy="155.6" r="4.7" fill="url(#so-hot)" opacity="0.45"></circle><rect x="676" y="134" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="697.8" cy="155.0" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="693.8" cy="146.0" r="4.6" fill="url(#so-hot)" opacity="0.43"></circle><rect x="712" y="134" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="717.5" cy="157.7" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="727.3" cy="148.4" r="4.3" fill="url(#so-hot)" opacity="0.37"></circle><rect x="604" y="170" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="625.0" cy="183.3" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="620.5" cy="184.6" r="4.4" fill="url(#so-hot)" opacity="0.39"></circle><rect x="640" y="170" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="647.9" cy="191.8" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="660.2" cy="191.4" r="4.3" fill="url(#so-hot)" opacity="0.36"></circle><rect x="676" y="170" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="699.3" cy="195.4" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="698.3" cy="181.5" r="4.6" fill="url(#so-hot)" opacity="0.42"></circle><rect x="712" y="170" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="719.4" cy="178.8" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="723.2" cy="180.8" r="4.8" fill="url(#so-hot)" opacity="0.47"></circle><rect x="604" y="206" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="613.1" cy="231.3" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="621.0" cy="221.3" r="4.6" fill="url(#so-hot)" opacity="0.43"></circle><rect x="640" y="206" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="655.4" cy="211.5" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="652.4" cy="225.4" r="4.1" fill="url(#so-hot)" opacity="0.30"></circle><rect x="676" y="206" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="691.0" cy="212.1" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="689.6" cy="219.6" r="4.6" fill="url(#so-hot)" opacity="0.42"></circle><rect x="712" y="206" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="722.3" cy="219.6" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="734.3" cy="227.0" r="4.7" fill="url(#so-hot)" opacity="0.46"></circle></g>
+<g class="fragment" data-fragment-index="3"><rect x="584" y="110" width="146" height="146" fill="white" stroke="#d9d9d9" rx="3"></rect><rect x="587" y="113" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="623" y="113" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="659" y="113" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="695" y="113" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="587" y="149" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="623" y="149" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="659" y="149" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="695" y="149" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="587" y="185" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="623" y="185" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="659" y="185" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="695" y="185" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="587" y="221" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="623" y="221" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="659" y="221" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="695" y="221" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect></g>
+<g class="fragment" data-fragment-index="5"><rect x="587" y="113" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="603.1" cy="120.6" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="599.5" cy="124.2" r="4.0" fill="url(#so-hot)" opacity="0.29"></circle><rect x="623" y="113" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="631.9" cy="132.8" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="634.9" cy="133.6" r="4.4" fill="url(#so-hot)" opacity="0.38"></circle><rect x="659" y="113" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="675.4" cy="131.9" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="672.0" cy="129.3" r="4.2" fill="url(#so-hot)" opacity="0.34"></circle><rect x="695" y="113" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="719.4" cy="121.8" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="711.5" cy="127.7" r="4.6" fill="url(#so-hot)" opacity="0.44"></circle><rect x="587" y="149" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="612.9" cy="159.0" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="598.3" cy="160.0" r="4.8" fill="url(#so-hot)" opacity="0.47"></circle><rect x="623" y="149" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="638.9" cy="174.3" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="645.0" cy="161.3" r="4.4" fill="url(#so-hot)" opacity="0.38"></circle><rect x="659" y="149" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="665.3" cy="159.1" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="669.1" cy="162.6" r="4.5" fill="url(#so-hot)" opacity="0.40"></circle><rect x="695" y="149" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="718.4" cy="170.8" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="710.6" cy="169.9" r="4.6" fill="url(#so-hot)" opacity="0.43"></circle><rect x="587" y="185" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="608.3" cy="196.6" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="605.7" cy="205.5" r="4.5" fill="url(#so-hot)" opacity="0.42"></circle><rect x="623" y="185" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="648.4" cy="203.2" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="634.7" cy="204.3" r="4.1" fill="url(#so-hot)" opacity="0.32"></circle><rect x="659" y="185" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="675.3" cy="191.9" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="672.8" cy="206.6" r="4.1" fill="url(#so-hot)" opacity="0.32"></circle><rect x="695" y="185" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="706.1" cy="207.8" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="717.0" cy="202.0" r="4.6" fill="url(#so-hot)" opacity="0.44"></circle><rect x="587" y="221" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="601.5" cy="235.1" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="605.6" cy="238.8" r="4.8" fill="url(#so-hot)" opacity="0.47"></circle><rect x="623" y="221" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="642.8" cy="230.5" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="641.5" cy="241.3" r="4.3" fill="url(#so-hot)" opacity="0.35"></circle><rect x="659" y="221" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="680.1" cy="226.1" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="675.7" cy="240.4" r="4.1" fill="url(#so-hot)" opacity="0.30"></circle><rect x="695" y="221" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="715.9" cy="237.5" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="716.9" cy="236.6" r="4.3" fill="url(#so-hot)" opacity="0.36"></circle></g>
+<g class="fragment" data-fragment-index="3"><rect x="567" y="125" width="146" height="146" fill="white" stroke="#d9d9d9" rx="3"></rect><rect x="570" y="128" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="606" y="128" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="642" y="128" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="678" y="128" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="570" y="164" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="606" y="164" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="642" y="164" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="678" y="164" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="570" y="200" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="606" y="200" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="642" y="200" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="678" y="200" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="570" y="236" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="606" y="236" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="642" y="236" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect><rect x="678" y="236" width="32" height="32" fill="#ececea" stroke="#d9d9d9" rx="3"></rect></g>
+<g class="fragment" data-fragment-index="5"><rect x="570" y="128" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="587.3" cy="153.7" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="589.0" cy="138.7" r="4.5" fill="url(#so-hot)" opacity="0.39"></circle><rect x="606" y="128" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="623.1" cy="134.5" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="616.1" cy="143.4" r="4.5" fill="url(#so-hot)" opacity="0.41"></circle><rect x="642" y="128" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="666.5" cy="137.2" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="659.2" cy="140.4" r="4.2" fill="url(#so-hot)" opacity="0.32"></circle><rect x="678" y="128" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="695.2" cy="150.9" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="693.4" cy="147.2" r="4.6" fill="url(#so-hot)" opacity="0.42"></circle><rect x="570" y="164" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="590.0" cy="183.2" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="585.6" cy="181.5" r="4.7" fill="url(#so-hot)" opacity="0.44"></circle><rect x="606" y="164" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="627.5" cy="177.3" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="620.8" cy="180.7" r="4.3" fill="url(#so-hot)" opacity="0.36"></circle><rect x="678" y="164" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="690.4" cy="187.3" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="693.6" cy="183.3" r="4.4" fill="url(#so-hot)" opacity="0.38"></circle><rect x="606" y="200" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="620.8" cy="220.8" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="620.5" cy="220.4" r="4.6" fill="url(#so-hot)" opacity="0.43"></circle><rect x="642" y="200" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="659.8" cy="217.3" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="652.0" cy="214.6" r="4.7" fill="url(#so-hot)" opacity="0.45"></circle><rect x="678" y="200" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="692.2" cy="208.9" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="696.1" cy="218.3" r="4.5" fill="url(#so-hot)" opacity="0.40"></circle><rect x="570" y="236" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="597.2" cy="248.7" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="583.3" cy="249.3" r="4.3" fill="url(#so-hot)" opacity="0.37"></circle><rect x="606" y="236" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="632.0" cy="260.7" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="621.3" cy="250.4" r="4.5" fill="url(#so-hot)" opacity="0.40"></circle><rect x="642" y="236" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="657.9" cy="256.2" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="656.4" cy="249.0" r="4.7" fill="url(#so-hot)" opacity="0.45"></circle><rect x="678" y="236" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="693.9" cy="245.2" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="688.5" cy="256.7" r="4.3" fill="url(#so-hot)" opacity="0.35"></circle></g>
+<g class="fragment" data-fragment-index="3"><text x="640.0" y="290.0" font-size="15" fill="#6b6b6b" text-anchor="middle" font-weight="normal" style="font-family: inherit;">rotation</text><text x="0" y="0" font-size="15" fill="#6b6b6b" text-anchor="middle" style="font-family: inherit;" transform="translate(560 198.0) rotate(-90)">scale</text><text x="0" y="0" font-size="15" fill="#6b6b6b" text-anchor="middle" style="font-family: inherit;" transform="translate(750.5 251.5) rotate(-41.4)">depth</text></g>
+<g class="fragment" data-fragment-index="2"><line x1="288" y1="170" x2="375" y2="170" stroke="#6b6b6b" stroke-width="2.5" marker-end="url(#so-arr)"></line><text x="331.5" y="160.0" font-size="15" fill="#1E1E1E" text-anchor="middle" font-weight="bold" style="font-family: inherit;">PatchNCC</text><text x="331.5" y="192.0" font-size="15" fill="#1E1E1E" text-anchor="middle" font-weight="bold" style="font-family: inherit;">CellFFT</text></g>
+<g class="fragment fade-out" data-fragment-index="4"><g class="fragment" data-fragment-index="2"><text x="240.0" y="306.0" font-size="14" fill="#ff36d9" text-anchor="middle" font-weight="normal" style="font-family: inherit;">parameter set 1</text><rect x="385" y="105" width="130" height="130" fill="#15161a" rx="3"></rect><circle cx="416.2" cy="169.9" r="16.9" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="459.2" cy="127.1" r="16.9" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="418.0" cy="209.0" r="16.9" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="410.9" cy="136.3" r="16.9" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="490.8" cy="181.1" r="16.9" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="424.0" cy="144.0" r="19.5" fill="url(#so-hot)" opacity="0.47"></circle></g></g>
+<g class="fragment fade-out" data-fragment-index="4"><g class="fragment" data-fragment-index="3"><path d="M519,170.0 Q552,75 586.0,197.0" fill="none" stroke="#6b6b6b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#so-arr)"></path></g></g>
+<g class="fragment" data-fragment-index="3"><rect x="570" y="200" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="592.3" cy="218.4" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="587.6" cy="214.4" r="4.8" fill="url(#so-hot)" opacity="0.47"></circle></g>
+<g class="fragment" data-fragment-index="4"><text x="240.0" y="306.0" font-size="14" fill="#ff36d9" text-anchor="middle" font-weight="normal" style="font-family: inherit;">parameter set 2</text><rect x="385" y="105" width="130" height="130" fill="#15161a" rx="3"></rect><circle cx="427.3" cy="210.7" r="16.9" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="421.7" cy="140.8" r="16.9" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="436.3" cy="145.5" r="16.9" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="465.5" cy="135.0" r="16.9" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="486.1" cy="202.6" r="16.9" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="433.1" cy="192.1" r="28.6" fill="url(#so-hot)" opacity="1.00"></circle></g>
+<g class="fragment fade-out" data-fragment-index="5"><g class="fragment" data-fragment-index="4"><path d="M519,170.0 Q588,75 658.0,161.0" fill="none" stroke="#6b6b6b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#so-arr)"></path></g></g>
+<g class="fragment" data-fragment-index="4"><rect x="642" y="164" width="32" height="32" fill="#15161a" rx="3"></rect><circle cx="655.0" cy="173.3" r="4.2" fill="url(#so-hot)" opacity="0.22"></circle><circle cx="659.6" cy="178.4" r="7.0" fill="url(#so-hot)" opacity="1.00"></circle></g>
+<g class="fragment" data-fragment-index="6"><rect x="601" y="123" width="114" height="114" fill="none" stroke="#4178f3" stroke-width="2.5" stroke-dasharray="6 4" rx="4"></rect><text x="665.5" y="71.0" font-size="15" fill="#4178f3" text-anchor="middle" font-weight="normal" style="font-family: inherit;">or restricted by priors</text></g>
+<g class="fragment" data-fragment-index="7"><line x1="772" y1="185" x2="808" y2="185" stroke="#6b6b6b" stroke-width="2.5" marker-end="url(#so-arr)"></line><text x="844.0" y="126.0" font-size="14" fill="#6b6b6b" text-anchor="end" font-weight="normal" style="font-family: inherit;">#1</text><rect x="856" y="112" width="130.0" height="20" fill="#b9b9b9" rx="3"></rect><text x="844.0" y="156.0" font-size="14" fill="#6b6b6b" text-anchor="end" font-weight="normal" style="font-family: inherit;">#2</text><rect x="856" y="142" width="87.7" height="20" fill="#b9b9b9" rx="3"></rect><text x="844.0" y="186.0" font-size="14" fill="#6b6b6b" text-anchor="end" font-weight="normal" style="font-family: inherit;">#3</text><rect x="856" y="172" width="86.2" height="20" fill="#b9b9b9" rx="3"></rect><text x="844.0" y="216.0" font-size="14" fill="#6b6b6b" text-anchor="end" font-weight="normal" style="font-family: inherit;">#4</text><rect x="856" y="202" width="85.4" height="20" fill="#b9b9b9" rx="3"></rect><text x="844.0" y="246.0" font-size="14" fill="#6b6b6b" text-anchor="end" font-weight="normal" style="font-family: inherit;">#5</text><rect x="856" y="232" width="85.4" height="20" fill="#b9b9b9" rx="3"></rect><text x="921.0" y="286.0" font-size="16" fill="#6b6b6b" text-anchor="middle" font-weight="normal" style="font-family: inherit;">candidates</text></g>
+<g class="fragment" data-fragment-index="8"><rect x="642" y="164" width="32" height="32" fill="none" stroke="#EE9040" stroke-width="3" rx="3"></rect><rect x="856" y="112" width="130" height="20" fill="#EE9040" rx="3"></rect><rect x="820" y="110" width="30" height="22" fill="white"></rect><text x="844.0" y="126.0" font-size="14" fill="#EE9040" text-anchor="end" font-weight="bold" style="font-family: inherit;">#1</text></g>
+</svg>
+</div>
+<aside class="notes">
+<p>(~50 s) The same idea for the whole field. The ex-vivo image. Click: the in-vivo field, upright as it was imaged. Click: transformed by one parameter set: a rotation, scale and depth stretch. One of two scores, PatchNCC on image texture or CellFFT on detected cells, compares it with the ex-vivo image at every translation: a map. Both are built so a densely expressed marker cannot win by being dense: they correct for local density and score the field in patches that each have to agree. This parameter set is wrong, and the map is flat. Click: one map per parameter set, so a grid of parameter sets; this map goes into its place. Click: another parameter set, the right one. Now the map has a strong peak, and it goes into its own place. Click: repeat for every combination of rotation, scale and depth: a cube of score maps. Click: the cube can be searched in full, or restricted with priors, for example the expected rotation and scale range. Click: the best peaks become ranked candidates (697L: CellFFT scores). Click: the top candidate, in orange, the strong peak from the right parameter set. Each candidate is then checked against controls.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="in-vivo-plane-in-the-ex-vivo-volume" class="slide level2">
+<h2>In-vivo plane in the ex-vivo volume</h2>
+<div class="fragment fade-out" data-fragment-index="2">
+<p><img data-src="img/fn_fov_bolus.png" class="absolute nostretch" style="top: 105px; left: 30px; width: 500px; "></p>
+<p><img data-src="img/fn_fov_invivo.png" class="absolute nostretch" style="top: 105px; left: 550px; width: 470px; "></p>
+<p><img data-src="img/fn_fov_bolus_cyan.png" class="fragment absolute nostretch" style="top: 105px; left: 30px; width: 500px; " data-fragment-index="1"></p>
+<p><img data-src="img/fn_fov_invivo_magenta.png" class="fragment absolute nostretch" style="top: 105px; left: 550px; width: 470px; " data-fragment-index="1"></p>
+</div>
+<p><img data-src="img/fn_fused_gcamp.png" class="fragment absolute nostretch" style="top: 105px; left: 275px; width: 500px; " data-fragment-index="2"></p>
+<p><img data-src="img/fn_fused_gcamp_iv.png" class="fragment absolute nostretch" style="top: 105px; left: 275px; width: 500px; " data-fragment-index="3"></p>
+<p><img data-src="img/fn_fused_both.png" class="fragment absolute nostretch" style="top: 105px; left: 275px; width: 500px; " data-fragment-index="4"></p>
+<aside class="notes">
+<p>(~40 s) Back to the pair from before: the ex-vivo bolus and the in-vivo plane, both grayscale. Ask: where is it on the left? Click: the same pair in pseudocolour, ex vivo cyan, in vivo magenta. Click: the answer. The ex-vivo GCaMP/EGFP sampled on the plane where in-vivo slice 250 lands after registration (the same 740 µm field as the bolus image, 200 µm bar). The plane is tilted and rotated about 192° from how it was imaged. Click: the in-vivo plane overlaid in magenta at its registered position. Cells in both show lilac/white. Click: the HCR channels added, red, yellow, white (546, 633, 750): each recorded cell now carries its genes. Step back and forth to compare.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="planned-service" class="slide level2">
+<h2>Planned service</h2>
+<p><img data-src="img/fn_vision.png" class="absolute nostretch" style="top: 15.5%; left: 5.5%; width: 89%; "></p>
+<p><img data-src="img/fn_vision_atlas.png" class="fragment absolute nostretch" style="top: 15.5%; left: 5.5%; width: 89%; "></p>
+<p><img data-src="img/fn_vision_region.png" class="fragment absolute nostretch" style="top: 15.5%; left: 5.5%; width: 89%; "></p>
+<div class="footer">
+<p><a href="https://brainglobe.info">https://brainglobe.info</a></p>
+</div>
+<aside class="notes">
+<p>(~1 min 10 s) The end state, for one brain. It starts with in-vivo imaging as now: the two-photon volume, traces from photon-mosaic. After the experiment the brain is fixed, and the imaging site comes out as a slab that goes onto fluidics. Fluidics is what makes 200+ brains a year possible. One fluidics cell holds three slabs on the confocal, and probes, amplifiers, washes, imaging and stripping all run without a person: about 30 hours a round, so four rounds fit in one week, and the rounds keep running and imaging through the weekend. Done by hand, each round needs someone at the bench and the weekend is lost. Several cells with staggered start times share one microscope. Registration then runs unattended and returns a verdict, and a person only curates the cell matches (the image is the 697L overlay from the previous slide). The output is a table: one row per recorded cell, its position in the in-vivo volume, so it links straight back to its trace, and its expression across the gene panel, read from the colour as much as the number. (Positions are real 697L matched cells; the expression values are made up.) Click: the whole brain is also registered to an atlas with brainreg, part of BrainGlobe. Click: so every cell also gets its brain region: here V1, layer 1 for the shallowest cell and layers 2/3 below. Capacity target is about 300 brains a year.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="img/logo_niu_light.png" class="slide-logo"></p>
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="index_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="index_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+  <script src="index_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="index_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="index_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="index_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="index_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease-in",
+'autoAnimateDuration': 0.5,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\">\u003ckbd>b\u003c/kbd> Toggle Chalkboard\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"6\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\">\u003ckbd>c\u003c/kbd> Toggle Notes Canvas\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"7\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\">\u003ckbd>d\u003c/kbd> Download Drawings\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"8\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu","numbers":true},
+'chalkboard': {"buttons":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: true,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 10,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 10,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealChalkboard, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
