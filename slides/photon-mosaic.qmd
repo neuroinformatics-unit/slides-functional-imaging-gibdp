@@ -53,22 +53,26 @@ suite2p
 :::
 
 ::: {.column width="33%"}
-Miscellaneous other tools and lab-specific scripts
+![](img/jupyter_logo.png){height=220px alt-text="Jupyter logo"}
 :::
 ::::
 
-Existing open-source tools are great for standard experiments. They are not particularly modular or interoperable.
+::: {.notes}
+Existing open-source tools are great for standard experiments. They are not particularly modular or interoperable. 
+
+Miscellaneous other tools and lab-specific scripts
+:::
 
 ## Advancing multiphoton imaging {.smaller}
 
 ::: {.incremental}
 
 * multi-day recordings
-* imaging at higher frequencies
 * deeper in the brain
-* larger fields of view
-* volumetric imaging
 * in freely moving animals
+* imaging at higher frequencies
+* volumetric imaging
+* larger fields of view
 
 :::
 
@@ -79,7 +83,7 @@ To deal with this complexity, we need to coordinate analysis software at a commu
 ::: {.incremental style="font-size: 0.6em;"}
 * BrainGlobe (software for neuroanatomy): ~150 contributors
 * `movement` (software for behavioural video analysis): ~70 contributors
-* `spikeinterface` (softwaer for electrophysiology analysis): two core developers based at SWC
+* SpikeInterface (software for electrophysiology analysis): two core developers based at SWC
 :::
 
 ::: {.notes}
@@ -93,19 +97,61 @@ As NIU we have a successful track record of building software for research at a 
 
 ## `photon-mosaic`
 
-:::: {.columns style="display: flex; gap: 1em;"}
-::: {.column style="width: 30%; display: flex; justify-content: center; align-items: center;"}
+:::::: {.columns style="display: flex; gap: 1em;"}
+::::: {.column style="width: 30%; display: flex; justify-content: center; align-items: center;"}
 ![](img/photon-mosaic_logo.png){height=200px alt-text="logo of the photon-mosaic project"}
+:::::
+
+::::: {.column width="70%" style="text-align: center;"}
+![Sainsbury Wellcome Centre](img/swc_logo.png){height=45px style="width: 30%; object-fit: contain; margin: 0;"} ![International Brain Laboratory](img/ibl_logo.png){height=45px style="width: 30%; object-fit: contain; margin: 0;"} ![Allen Institute for Neural Dynamics](img/aind_logo.png){height=45px style="width: 30%; object-fit: contain; margin: 0;"}
+
+:::: {.columns style="text-align: center; font-size: 0.5em; align-items: flex-start; white-space: nowrap;"}
+::: {.column width="25%"}
+![Alessandro Felder](img/people/niu_alessandro_felder.png){height=80px style="width: 80px; object-fit: cover; border-radius: 50%; margin: 0;"}  
+Alessandro\
+Felder
+
+![Arielle Leon](img/people/arielle_leon.png){height=80px style="width: 80px; object-fit: cover; border-radius: 50%; margin: 0;"}  
+Arielle\
+Leon
 :::
 
-::: {.column width="70%"}
-![](img/developer_team_2.png){height=400px alt-text="headshots of the developer team"}
+::: {.column width="25%"}
+![Laura Porta](img/people/niu_laura_porta.png){height=80px style="width: 80px; object-fit: cover; border-radius: 50%; margin: 0;"}  
+Laura\
+Porta
+
+![Alessio Buccino](img/people/alessio_buccino.png){height=80px style="width: 80px; object-fit: cover; border-radius: 50%; margin: 0;"}  
+Alessio\
+Buccino
+:::
+
+::: {.column width="25%"}
+![Joanne Sheppard](img/people/niu_joanne_sheppard.jpg){height=80px style="width: 80px; object-fit: cover; border-radius: 50%; margin: 0;"}  
+Joanne\
+Sheppard
+
+![Johannes Friedrich](img/people/johannes_friedrich.png){height=80px style="width: 80px; object-fit: cover; border-radius: 50%; margin: 0;"}  
+Johannes\
+Friedrich
+:::
+
+::: {.column width="25%"}
+![Georg Raiser](img/people/georg_raiser.png){height=80px style="width: 80px; object-fit: cover; border-radius: 50%; margin: 0;"}  
+Georg\
+Raiser
+
+![Sean McCulloch](img/people/sean_mcculloch.png){height=80px style="width: 80px; object-fit: cover; border-radius: 50%; margin: 0;"}  
+Sean\
+McCulloch
 :::
 ::::
+:::::
+::::::
 
 Functional imaging analysis software at a community level
 
-## `photon-mosaic`
+## `photon-mosaic` {visibility="hidden"}
 
 :::: {.columns style="display: flex; gap: 1em;"}
 ::: {.column style="width: 30%; display: flex; justify-content: center; align-items: center;"}
@@ -119,7 +165,7 @@ Functional imaging analysis software at a community level
 
 Functional imaging analysis software at a community level
 
-## `photon-mosaic`: Vision
+## `photon-mosaic`: Design principles
 
 :::: {.columns style="display: flex; gap: 1em;"}
 ::: {.column style="width: 30%; display: flex; justify-content: center; align-items: center;"}
@@ -134,13 +180,13 @@ Functional imaging analysis software at a community level
 ::::
 
 
-## `photon-mosaic`: Vision
+## `photon-mosaic`: Implementation
 
 ![](img/framework_schematic.png)
 
 ::: {.incremental}
 * Python library: one function per step
-* Pipeline: configure and run on HPC with one command
+* Pipeline: configure and run on the compute cluster with one command
 :::
 
 
@@ -214,17 +260,21 @@ photon-mosaic-pipeline --config config.yaml
 
 ## Performance {.smaller}
 
-```python
+```{.python style="font-size: 1.4em;"}
 photon-mosaic-pipeline --config config.yaml --jobs 5
 ```
+::: {.incremental}
 
-* Distribute across HPC jobs
+* Distribute across compute jobs
 * Re-runs only required parts of pipeline
+:::
 
-# Get involved!
+#
 
 To deal with the complexity of functional imaging data,
 we need to coordinate analysis software at a community level.
+
+# Get involved!
 
 
 <style>
@@ -257,6 +307,7 @@ we need to coordinate analysis software at a community level.
 
 Functional imaging analysis software at a community level
 
+[Acknowledgments: Sumiya Kuroda, Sandra Reinert, Jerome Lecoq, Adam Charles, Florian Steenbergen]{style="font-size: 0.8em;"}
 
 <!-- hidden alternative slides below. ignore -->
 

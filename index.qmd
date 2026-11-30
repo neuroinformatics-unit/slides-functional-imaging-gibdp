@@ -2,11 +2,76 @@
 title: Analysis Platforms for Functional Imaging
 author: Alessandro Felder, Igor Tatarnikov
 date: 1. December 2026
-format:
-  revealjs:
-    footer: "Sainsbury Wellcome Centre | GIDBP meeting | 1. December 2026"
 ---
 
+
+## Neuroinformatics Unit (NIU) {.smaller}
+
+<style>
+.niu-team img { border-radius: 50%; }
+</style>
+
+:::: {.columns .niu-team style="text-align: center; font-size: 0.5em; align-items: flex-start;"}
+::: {.column width="16.66%"}
+![Adam Tyson](img/people/niu_adam_tyson.jpg){height=90px style="width: 90px; object-fit: cover; margin: 0;"}  
+Adam
+Tyson
+
+![Joe Ziminski](img/people/niu_joe_ziminski.png){height=90px style="width: 90px; object-fit: cover; margin: 0;"}  
+Joe
+Ziminski
+:::
+
+::: {.column width="16.66%"}
+![Igor Tatarnikov](img/people/niu_igor_tatarnikov.jpg){height=90px style="width: 90px; object-fit: cover; margin: 0;"}  
+Igor
+Tatarnikov
+
+![Sofía Miñano](img/people/niu_sofia_minano.png){height=90px style="width: 90px; object-fit: cover; margin: 0;"}  
+Sofía
+Miñano
+:::
+
+::: {.column width="16.66%"}
+![Alessandro Felder](img/people/niu_alessandro_felder.png){height=90px style="width: 90px; object-fit: cover; margin: 0;"}  
+Alessandro
+Felder
+
+![Niko Sirmpilatze](img/people/niu_niko_sirmpilatze.png){height=90px style="width: 90px; object-fit: cover; margin: 0;"}  
+Niko
+Sirmpilatze
+:::
+
+::: {.column width="16.66%"}
+![Laura Porta](img/people/niu_laura_porta.png){height=90px style="width: 90px; object-fit: cover; margin: 0;"}  
+Laura
+Porta
+
+![Chris Halcrow](img/people/niu_chris_halcrow.jpg){height=90px style="width: 90px; object-fit: cover; margin: 0;"}  
+Chris
+Halcrow
+:::
+
+::: {.column width="16.66%"}
+![Joanne Sheppard](img/people/niu_joanne_sheppard.jpg){height=90px style="width: 90px; object-fit: cover; margin: 0;"}  
+Joanne
+Sheppard
+
+![James Tyrrell](img/people/niu_james_tyrrell.jpg){height=90px style="width: 90px; object-fit: cover; margin: 0;"}  
+James
+Tyrrell
+:::
+
+::: {.column width="16.66%"}
+![Chang Huan Lo](img/people/niu_chang_huan_lo.png){height=90px style="width: 90px; object-fit: cover; margin: 0;"}  
+Chang Huan
+Lo
+
+![Harry Carey](img/people/niu_harry_carey.png){height=90px style="width: 90px; object-fit: cover; margin: 0;"}  
+Harry
+Carey
+:::
+::::
 
 ## Neuroinformatics Unit (NIU)
 
