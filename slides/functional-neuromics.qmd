@@ -1,0 +1,476 @@
+## Advanced Microscopy Facility (AMF)
+
+```{=html}
+<div style="display:flex; justify-content:space-between; gap:2%; margin-top:0.2em;"><div style="text-align:center; width:31%;"><img src="img/amf/3d_rat_brain.jpg" style="width:100%; height:150px; object-fit:cover; margin:0; border-radius:4px;"><div style="font-size:0.55em; line-height:1.25; margin-top:4px;"><b>Whole-brain imaging</b><br><span style="color:#6b6b6b;">BrainSaw, mesoSPIM</span></div></div><div style="text-align:center; width:31%;"><img src="img/amf/omics_labelling.jpg" style="width:100%; height:150px; object-fit:cover; margin:0; border-radius:4px;"><div style="font-size:0.55em; line-height:1.25; margin-top:4px;"><b>Histology and transcriptomics</b><br><span style="color:#6b6b6b;">slide scanner, confocals</span></div></div><div style="text-align:center; width:31%;"><img src="img/amf/reso_align.jpg" style="width:100%; height:150px; object-fit:cover; margin:0; border-radius:4px;"><div style="font-size:0.55em; line-height:1.25; margin-top:4px;"><b>In vivo imaging support</b><br><span style="color:#6b6b6b;">20+ imaging rigs</span></div></div></div>
+<div style="display:flex; justify-content:center; gap:6%; margin-top:0.9em;"><div style="text-align:center; width:13.5%;"><img src="img/amf/rob_campbell.jpg" style="width:95px; height:95px; border-radius:50%; object-fit:cover; margin:0;"><div style="font-size:0.44em; line-height:1.2; margin-top:4px; white-space:nowrap;">Rob Campbell<br><span style="color:#6b6b6b;">Head of facility</span></div></div><div style="text-align:center; width:13.5%;"><img src="img/amf/peter_gordon.jpg" style="width:95px; height:95px; border-radius:50%; object-fit:cover; margin:0;"><div style="font-size:0.44em; line-height:1.2; margin-top:4px; white-space:nowrap;">Peter Gordon<br><span style="color:#6b6b6b;">Microscopy</span></div></div><div style="text-align:center; width:13.5%;"><img src="img/amf/jessica_broni-tabi.jpg" style="width:95px; height:95px; border-radius:50%; object-fit:cover; margin:0;"><div style="font-size:0.44em; line-height:1.2; margin-top:4px; white-space:nowrap;">Jessica Broni-Tabi<br><span style="color:#6b6b6b;">Histology</span></div></div><div style="text-align:center; width:13.5%;"><img src="img/amf/isabell_whiteley.jpg" style="width:95px; height:95px; border-radius:50%; object-fit:cover; margin:0;"><div style="font-size:0.44em; line-height:1.2; margin-top:4px; white-space:nowrap;">Isabell Whiteley<br><span style="color:#6b6b6b;">In vivo imaging</span></div></div></div>
+<div style="font-size:0.55em; margin-top:0.9em;"><b>Collaborators</b><br>Sandra&nbsp;Reinert, Sumiya&nbsp;Kuroda, Inês&nbsp;Sebti, Sarah&nbsp;Elnozahy, Takahiro&nbsp;Kanamori, Maxwell&nbsp;Shinn, Brant&nbsp;Yin, Shi&nbsp;Ying&nbsp;Tor, Jung&nbsp;Soo&nbsp;Kim, Adil&nbsp;Khan, Petr&nbsp;Znamenskiy, Kenneth&nbsp;Harris, Sonja&nbsp;Hofer, Tom&nbsp;Mrsic-Flogel</div>
+```
+
+::: {.footer}
+[swcmicroscopy.com](https://swcmicroscopy.com)
+:::
+
+::: {.notes}
+(~25 s)
+Handover from Alessandro. I'm shared between the NIU and the Advanced Microscopy Facility. The facility runs
+whole-brain imaging on BrainSaw and the mesoSPIM, histology and spatial transcriptomics, and technical support for
+more than 20 in-vivo imaging rigs. photon-mosaic gives you clean traces from every recorded cell; this part is about
+what those cells are, and it sits right where the facility's histology and in-vivo work meet.
+The data in this talk come from our collaborators, listed at the bottom.
+:::
+
+## Cell types in functional imaging
+
+::: {.absolute top="24%" left="3%" width="25%" style="font-size: 0.75em;"}
+**Current**<br>[activity of all cells, cell type unknown]{style="color: #6b6b6b;"}
+:::
+
+![](img/fn_open_today.png){.absolute .nostretch top="16%" left="30%" width="62%"}
+
+::: {.fragment .absolute top="336px" left="584px" width="36px" fragment-index=1}
+```{=html}
+<svg viewBox="0 0 36 52" width="36" height="52" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+<rect x="11" y="0" width="14" height="27" fill="#014e80"/><path d="M0,25 L36,25 L18,52 z" fill="#014e80"/></svg>
+```
+:::
+
+::: {.fragment .absolute top="64%" left="3%" width="25%" style="font-size: 0.75em;" fragment-index=1}
+Proposed<br>[cell-type labels for the recorded cells]{style="color: #6b6b6b;"}
+:::
+
+![](img/fn_open_proposed.png){.fragment .absolute .nostretch top="56%" left="30%" width="62%" fragment-index=1}
+
+::: {.notes}
+(~50 s)
+Top row, how it is done today. Alessandro showed how photon-mosaic turns imaging movies into traces: hundreds to
+thousands of neurons per animal, each with a time course. Every cell is grey: we know what it did, not what it is.
+What it does not give us is what those neurons are. Different classes, PV, SST, VIP, LAMP5, SNCG, IT and PT
+projection neurons, do different computational jobs, and in the raw data they are mixed together.
+Transgenic lines give one class per animal. We want several classes in the same animal, after the experiment
+is done, without changing how the researcher runs it.
+Click: the proposal. The same cells, each given a type after the experiment, and the traces split by class.
+The idea: add a shallow layer of transcriptomics. Not a full atlas, a panel of a few dozen genes, enough to sort the
+recorded cells into the main classes.
+:::
+
+## Pipeline overview
+
+![](img/summary_fig_panel1_img.png){.fragment .absolute .nostretch top="14%" left="2%" width="46%"}
+
+![](img/summary_fig_panel2_img.png){.fragment .absolute .nostretch top="47%" left="5%" width="40%"}
+
+![](img/summary_fig_panel3_img.png){.fragment .absolute .nostretch top="14%" right="3%" width="42%"}
+
+![](img/summary_fig_panel5_img.png){.fragment .absolute .nostretch top="46%" right="2%" width="44%"}
+
+::: {.notes}
+(~1 min)
+1. The researcher records as usual and adds one high resolution in-vivo z-stack of the site.
+2. They send us the fixed brain. We cut a single ~700 µm slab tangential to the imaging plane, clear it, and label
+   it with HCR: about 24 genes over 4 rounds, with DAPI to link rounds and GCaMP to link back to the in-vivo data.
+3. Register ex vivo to in vivo.
+   (Mention: we curate the cell matches before handing back.)
+4. The researcher gets their functional responses split by class.
+One thick slab, not dozens of thin sections, is the key design choice: no section-to-section alignment, small data,
+and one confocal volume per round. Target turnaround is one week per brain.
+:::
+
+## Hybridisation chain reaction (HCR)
+
+![](img/fn_hcr_figure.webp){.absolute .nostretch top="30%" left="5%" width="90%"}
+
+::: {.footer}
+[Jia, Z., Dong, Y., Xu, H. et al. Mar Life Sci Technol 3, 529–541 (2021)](https://doi.org/10.1007/s42995-021-00098-8)
+:::
+
+::: {.notes}
+(~25 s)
+Hybridisation chain reaction. An initiator probe binds the target mRNA (I).
+Fluorescent hairpins A and B open on the initiator in turn and polymerise (II–IV), so each transcript is amplified about a hundredfold with no
+enzyme. Three to five genes per round, one per colour, then strip and relabel.
+:::
+
+## HCR in cleared tissue
+
+![](img/fn_hcr_5probe.png){.absolute .nostretch top="17%" left="2%" width="58%"}
+
+![](img/fn_hcr_xz500.png){.fragment .absolute .nostretch top="17%" left="63%" width="34%" fragment-index=1}
+
+::: {.fragment .absolute top="61%" left="63%" width="34%" style="font-size: 0.6em;" fragment-index=1}
+SST HCR in a 500 µm cleared section, XZ view.
+:::
+
+::: {.notes}
+(~25 s)
+One round, five probes, 50 µm projection, 100 µm scale bars. PV, SST, VIP, SNCG and LAMP5, the five
+main interneuron classes, each a single channel.
+Click: depth. A side view through a 500 µm cleared slab labelled for SST: cells are labelled through the
+full thickness. Our target is ~700 µm; 500 µm is what this figure shows.
+Why HCR for a service: days not weeks, a gene is a channel, probes are cheap to design, and quick to optimise.
+:::
+
+## In-vivo and ex-vivo fields of view {auto-animate=true}
+
+![](img/fn_fov_invivo_vol.png){.absolute .nostretch top="145px" left="40px" width="470px"}
+
+![](img/fn_fov_invivo.png){.absolute .nostretch top="105px" left="550px" width="470px"}
+
+::: {.notes}
+(~15 s)
+We start in vivo. Dataset 697L: a two-photon volume, 350 x 370 µm across and about 300 µm deep (350 slices; depth
+from the registration, the nominal 2 µm step is not reliable). Right: one plane from it, the orange line on the
+volume, about 250 µm below the pia, layer 2/3. 100 µm scale bar. That plane is what we have to find ex vivo.
+:::
+
+## In-vivo and ex-vivo fields of view {auto-animate=true}
+
+![](img/fn_fov_20x.png){data-id="fov20x" .absolute .nostretch top="421px" left="423px" width="107px"}
+
+![](img/fn_fov_overview.png){data-id="fov4x" .absolute .nostretch top="95px" left="255px" width="540px"}
+
+::: {.notes}
+(~10 s)
+After imaging, the brain is extracted and cleared. The 4x overview, 8 mm across, with two GFP injection sites.
+:::
+
+## In-vivo and ex-vivo fields of view {auto-animate=true}
+
+![](img/fn_fov_overview.png){data-id="fov4x" .absolute .nostretch top="95px" left="255px" width="540px" style="opacity: 0;"}
+
+![](img/fn_fov_20x.png){data-id="fov20x" .absolute .nostretch top="105px" left="275px" width="500px"}
+
+![](img/fn_fov_bolus.png){data-id="fovbolus" .absolute .nostretch top="155px" left="544px" width="230px" style="opacity: 0;"}
+
+::: {.notes}
+(~10 s)
+The 20x confocal volume over the injection sites, a 2 x 2 tile stitch about 1.6 mm across.
+:::
+
+## In-vivo and ex-vivo fields of view {auto-animate=true}
+
+![](img/fn_fov_20x.png){data-id="fov20x" .absolute .nostretch top="105px" left="275px" width="500px" style="opacity: 0;"}
+
+![](img/fn_fov_bolus.png){data-id="fovbolus" .absolute .nostretch top="105px" left="30px" width="500px"}
+
+![](img/fn_fov_invivo.png){.fragment .absolute .nostretch top="105px" left="550px" width="470px"}
+
+::: {.notes}
+(~25 s)
+Zoom onto the right bolus: about 740 µm across, at half the in-vivo magnification (200 µm bar here, 100 µm on the
+in-vivo plane, the same length on screen).
+Click: the in-vivo plane beside it. A surface landmark gets you to the right injection site. It does not get you
+to the right 400 µm, at the right depth, at the right rotation.
+:::
+
+## Match score over all translations
+
+::: {.absolute top="17%" left="2%" width="96%"}
+{{< include /slides/cartoons/_intro.qmd >}}
+:::
+
+::: {.notes}
+(~1 min)
+First, one idea, which builds on Bugeon et al. 2022. Take a small piece of the in-vivo data and lay
+it on the ex-vivo tissue at some position. Measure how well the two agree there.
+Click: here, a poor match. That position gets a dim square on the piece's map.
+Click: somewhere else, again poor. Another dim square. Dense tissue always gives some agreement by chance.
+Click: the true position, a full match. A bright square.
+Click: the map for every position at once. A Fourier transform computes the whole map in one step, so we never have
+to try positions one by one. The brightest square is where this piece fits best.
+Next: two ways of scoring the agreement, and how the map is searched.
+:::
+
+## Finding candidate placements
+
+::: {.absolute top="17%" left="2%" width="96%"}
+{{< include /slides/cartoons/_search.qmd >}}
+:::
+
+::: {.notes}
+(~50 s)
+The same idea for the whole field. The ex-vivo image.
+Click: the in-vivo field, transformed by one parameter set: a rotation, scale and depth stretch. One of two scores,
+PatchNCC on image texture or CellFFT on detected cells, compares it with the ex-vivo image at every translation: a map. Both are built so a
+densely expressed marker cannot win by being dense: they correct for local density and score the field in patches
+that each have to agree (details in the backup slides). This parameter set is wrong, the map is flat, and it goes into
+its place in a grid of parameter sets.
+Click: another parameter set, the right one. Now the map has a strong peak, and it goes into its own place.
+Click: repeat for every combination of rotation, scale and depth: a cube of score maps.
+Click: the cube can be searched in full, or restricted with priors, for example the expected rotation and scale range.
+Click: the best peaks become ranked candidates (697L: CellFFT scores).
+Click: the top candidate, in orange, the strong peak from the right parameter set. Each candidate is then checked
+against controls.
+:::
+
+## In-vivo plane in the ex-vivo volume
+
+::: {.fragment .fade-out fragment-index=2}
+![](img/fn_fov_bolus.png){.absolute .nostretch top="105px" left="30px" width="500px"}
+
+![](img/fn_fov_invivo.png){.absolute .nostretch top="105px" left="550px" width="470px"}
+
+![](img/fn_fov_bolus_cyan.png){.fragment .absolute .nostretch top="105px" left="30px" width="500px" fragment-index=1}
+
+![](img/fn_fov_invivo_magenta.png){.fragment .absolute .nostretch top="105px" left="550px" width="470px" fragment-index=1}
+:::
+
+![](img/fn_fused_gcamp.png){.fragment .absolute .nostretch top="105px" left="275px" width="500px" fragment-index=2}
+
+![](img/fn_fused_gcamp_iv.png){.fragment .absolute .nostretch top="105px" left="275px" width="500px" fragment-index=3}
+
+![](img/fn_fused_both.png){.fragment .absolute .nostretch top="105px" left="275px" width="500px" fragment-index=4}
+
+::: {.notes}
+(~40 s)
+Back to the pair from before: the ex-vivo bolus and the in-vivo plane, both grayscale. Ask: where is it on the left?
+Click: the same pair in pseudocolour, ex vivo cyan, in vivo magenta.
+Click: the answer. The ex-vivo GCaMP/EGFP sampled on the plane where in-vivo slice 250 lands after registration
+(the same 740 µm field as the bolus image, 200 µm bar). The plane is tilted and rotated about 192° from how it was imaged.
+Click: the in-vivo plane overlaid in magenta at its registered position. Cells in both show lilac/white.
+Click: the HCR channels added, red, yellow, white (546, 633, 750): each recorded cell now carries its genes.
+Step back and forth to compare.
+:::
+
+## Planned service
+
+![](img/fn_vision.png){.absolute .nostretch top="15.5%" left="5.5%" width="89%"}
+
+![](img/fn_vision_atlas.png){.fragment .absolute .nostretch top="15.5%" left="5.5%" width="89%"}
+
+![](img/fn_vision_region.png){.fragment .absolute .nostretch top="15.5%" left="5.5%" width="89%"}
+
+::: {.footer}
+Fluidics schedule: SWC Advanced Microscopy Facility · Atlas registration: [brainreg](https://brainglobe.info/documentation/brainreg/index.html), [BrainGlobe](https://brainglobe.info)
+:::
+
+::: {.notes}
+(~1 min 10 s)
+The end state, for one brain. It starts with in-vivo imaging as now: the two-photon volume, traces from photon-mosaic.
+After the experiment the brain is fixed, and the imaging site comes out as a slab that goes onto fluidics.
+Fluidics is what makes 200+ brains a year possible. One fluidics cell holds three slabs on the confocal, and probes,
+amplifiers, washes, imaging and stripping all run without a person: about 30 hours a round, so four rounds fit in one
+week, and the rounds keep running and imaging through the weekend. Done by hand, each round needs someone at the bench
+and the weekend is lost. Several cells with staggered start times share one microscope.
+Registration then runs unattended and returns a verdict, and a person only curates the cell matches (the image is the
+697L overlay from the previous slide).
+The output is a table: one row per recorded cell, its position in the in-vivo volume, so it links straight back to
+its trace, and its expression across the gene panel, read from the colour as much as the number. (Positions are real
+697L matched cells; the expression values are made up.)
+Click: the whole brain is also registered to an atlas with brainreg, part of BrainGlobe.
+Click: so every cell also gets its brain region: here V1, layer 1 for the shallowest cell and layers 2/3 below.
+Capacity target is about 300 brains a year.
+:::
+
+## Backup: registration pipeline {visibility="uncounted"}
+
+![](img/fn_pv_pipeline.png){.absolute .nostretch top="15%" left="2%" width="96%"}
+
+::: {.notes}
+(~40 s)
+Two roles. Proposers search everything, and only need the truth in their top few candidates. A verifier then decides,
+by testing each candidate against deliberately wrong placements treated in exactly the same way.
+Solid boxes are in the neuromics_registration package. Dashed ones are validated in scripts.
+This design comes from registering 14 datasets one at a time with hand-built scripts. A single brain could take days,
+and the long failures were almost always a wrong frame fact, such as the wrong side called the pia or two stacks
+swapped, not a weak algorithm.
+:::
+
+## Backup: datasets registered to date {visibility="uncounted"}
+
+![](img/fn_pv_scoreboard.png){.absolute .nostretch top="15%" left="2%" width="96%"}
+
+::: {.notes}
+Every registration attempted so far, with the evidence each was confirmed by. Three horizontal-section mice were
+registered blind and graded against manual ground truth: 20/20, 8/8 + 4/4, 22/22 sections. Those used the 3D stack
+search, not the two slab proposers shown in the talk.
+:::
+
+
+## Comparison with Bugeon et al. 2022
+
+::: {.fragment fragment-index=1}
+::: {.absolute top="27%" left="0%" width="17%" style="font-size: 0.6em; line-height: 1.3;"}
+**Bugeon et al.**<br>[sparse reporter (Gad2-mCherry)]{style="color: #6b6b6b;"}
+:::
+::: {.absolute top="14%" left="19%" width="17%" style="font-size: 0.5em; text-align: center; color: #6b6b6b;"}
+interneurons only
+:::
+![](img/fn_dens_sparse_tissue.png){.absolute .nostretch top="19%" left="19%" width="17%"}
+
+::: {.absolute top="14%" left="38%" width="17%" style="font-size: 0.5em; text-align: center; color: #6b6b6b;"}
+match count
+:::
+![](img/fn_dens_sparse_raw.png){.absolute .nostretch top="19%" left="38%" width="17%"}
+
+::: {.absolute top="27%" left="57%" width="40%" style="font-size: 0.6em;"}
+most labelled cells have a partner:<br>the match count peaks at the true position
+:::
+:::
+
+::: {.fragment fragment-index=2}
+::: {.absolute top="65%" left="0%" width="17%" style="font-size: 0.6em; line-height: 1.3;"}
+**This work**<br>[GCaMP, all neurons; 20–50% matched]{style="color: #6b6b6b;"}
+:::
+::: {.absolute top="51%" left="19%" width="17%" style="font-size: 0.5em; text-align: center; color: #6b6b6b;"}
+all GCaMP cells
+:::
+![](img/fn_dens_dense_tissue.png){.absolute .nostretch top="57%" left="19%" width="17%"}
+
+::: {.absolute top="46%" left="38%" width="17%" style="font-size: 0.6em; text-align: center; line-height: 1.1;"}
+[σ = 4 µm]{style="color: var(--r-link-color); font-weight: 700;"}<br>[match count]{style="font-size: 0.8em; color: #6b6b6b;"}
+:::
+![](img/fn_dens_dense_raw.png){.absolute .nostretch top="57%" left="38%" width="17%"}
+:::
+
+::: {.fragment fragment-index=3}
+::: {.absolute top="46%" left="57%" width="17%" style="font-size: 0.6em; text-align: center; line-height: 1.1;"}
+[σ = 30 µm]{style="color: var(--r-link-color); font-weight: 700;"}<br>[expected by chance]{style="font-size: 0.8em; color: #6b6b6b;"}
+:::
+![](img/fn_dens_dense_exp.png){.absolute .nostretch top="57%" left="57%" width="17%"}
+:::
+
+::: {.fragment fragment-index=4}
+::: {.absolute top="46%" left="76%" width="17%" style="font-size: 0.6em; text-align: center; line-height: 1.1;"}
+[difference]{style="color: var(--r-link-color); font-weight: 700;"}<br>[excess over chance]{style="font-size: 0.8em; color: #6b6b6b;"}
+:::
+![](img/fn_dens_dense_z.png){.absolute .nostretch top="57%" left="76%" width="17%"}
+:::
+
+::: {.fragment .absolute top="89%" left="0%" width="100%" style="font-size: 0.45em; color: #6b6b6b; text-align: center;" fragment-index=5}
+Other differences: 3D cleared slab instead of thin sections · lateral and axial scale searched · no manual initial alignment
+:::
+
+::: {.footer}
+[Bugeon et al., Nature 607, 330–338 (2022)](https://doi.org/10.1038/s41586-022-04915-7)
+:::
+
+::: {.notes}
+(~1 min 15 s)
+The search I just showed builds directly on Bugeon et al. 2022 from Kenneth Harris's lab: draw cells as Gaussian
+blobs, grid the rotations, and score every translation with one Fourier transform.
+Click: their landmarks were a second, sparse label: Gad2-mCherry interneurons in vivo, matched to Gad1 RNA ex vivo.
+About 15% of cells, and almost every one has a partner. A raw count of matches peaks at the truth.
+Click: we use GCaMP on both sides, so a service does not need a second reporter line in every mouse. But now every
+cell is labelled, and only 20 to 50% have a partner. Dense tissue matches anything: the raw count, cells within about
+4 µm, peaks in the dense clump, the wrong place.
+Click: the fix is a second, wide blur. At 30 µm individual cells disappear and only local density is left: the number
+of matches you would get by chance at each position.
+Click: subtract it, and divide by its expected noise. What remains is matches above chance, and it peaks at the truth.
+This is the CellFFT score.
+Click: the other differences. They registered thin 15 µm sections, one at a time, rigidly, starting from a manual
+alignment and checking every result by eye. We register one cleared 700 µm slab in 3D, and clearing changes the scale,
+so lateral scale and depth stretch are searched too.
+Synthetic tissue, computed: across 9 random tissues the raw count was wrong every time and the corrected score right
+every time; in this example the truth wins by 2.5x.
+:::
+
+## Backup: Patch NCC {visibility="hidden"}
+
+::: {.absolute top="13%" left="5%" width="90%"}
+{{< include /slides/cartoons/_patchncc.qmd >}}
+:::
+
+::: {.notes}
+(~1 min)
+The first method asks the question without detecting cells. It compares image texture directly. The second
+method, next, works on detected cells; the two fail in different ways, so each catches cases the other misses.
+Each row tests one parameter set: a rotation, scale and depth stretch for placing the in-vivo field on the
+ex-vivo volume. Top row, the correct parameter set.
+Click: the two images being compared, in vivo in magenta, transformed by this parameter set, and ex vivo in
+cyan. The in-vivo image is cut into 9 overlapping patches. Each patch is compared with
+the ex-vivo image at every position, after removing local brightness, so bright regions do not win by being bright.
+Each patch also tries a range of depths and keeps the best, so a tilted stack still fits.
+Click: one map per patch. A raw map peaks where that patch sits, so even with the correct parameters the nine peaks
+are in different places. Click: each map is shifted by its patch's offset from the field centre, rotated and scaled
+by the parameter set. Now every map answers "where is the field centre?", and here the peaks line up.
+Click: the maps combined, one strong spot: score 9.0. Click: the overlay at that placement. Cells seen in both
+images turn white.
+Bottom row, an incorrect parameter set, same steps. Click: the in-vivo image now turned by the wrong
+parameters. Click, click: the shifted peaks do not line up, because the offsets were turned the wrong way. Click: no strong spot, score about 3.4.
+Click: the overlay shows it: cyan and magenta stay apart.
+Synthetic pair, package code.
+:::
+
+## Backup: CellFFT score {visibility="hidden"}
+
+::: {.absolute top="32%" left="0%" width="15%" style="font-size: 0.6em; line-height: 1.3;"}
+**ex-vivo cells**<br>[blurred]{style="color: #6b6b6b;"}
+:::
+
+::: {.absolute top="63%" left="0%" width="15%" style="font-size: 0.6em; line-height: 1.3;"}
+**map**<br>[every translation of one piece]{style="color: #6b6b6b;"}
+:::
+
+::: {.absolute top="14%" left="17%" width="20%" style="font-size: 0.6em; text-align: center; line-height: 1.1;"}
+[σ = 4 µm]{style="color: var(--r-link-color); font-weight: 700;"}<br>[matches (M)]{style="font-size: 0.8em; color: #6b6b6b;"}
+:::
+
+![](img/fn_dens_blur4.png){.absolute .nostretch top="23%" left="17%" width="20%"}
+
+![](img/fn_dens_dense_raw.png){.absolute .nostretch top="56%" left="17%" width="20%"}
+
+::: {.fragment fragment-index=1}
+::: {.absolute top="14%" left="39%" width="20%" style="font-size: 0.6em; text-align: center; line-height: 1.1;"}
+[σ = 30 µm]{style="color: var(--r-link-color); font-weight: 700;"}<br>[chance (C)]{style="font-size: 0.8em; color: #6b6b6b;"}
+:::
+
+![](img/fn_dens_blur30.png){.absolute .nostretch top="23%" left="39%" width="20%"}
+
+![](img/fn_dens_dense_exp.png){.absolute .nostretch top="56%" left="39%" width="20%"}
+:::
+
+::: {.fragment fragment-index=2}
+::: {.absolute top="14%" left="61%" width="20%" style="font-size: 0.6em; text-align: center; line-height: 1.1;"}
+[score (Z)]{style="color: var(--r-link-color); font-weight: 700;"}<br>[excess over chance]{style="font-size: 0.8em; color: #6b6b6b;"}
+:::
+
+::: {.absolute top="30%" left="61%" width="20%" style="font-size: 0.8em; text-align: center;"}
+$$Z = \frac{M - C}{\sqrt{C}}$$
+:::
+
+![](img/fn_dens_dense_z.png){.absolute .nostretch top="56%" left="61%" width="20%"}
+:::
+
+::: {.notes}
+(~50 s)
+The second method works on detected cells. First, how each piece's map is scored, on synthetic tissue with one dense
+clump. The orange box is where the piece belongs.
+Left: every ex-vivo cell drawn as a narrow blob, 4 µm. Slide the piece over it and count how many of its cells land
+on a blob: that is the matches map. Dense tissue matches anything, so the map lights up over the clump and its peak is in the
+wrong place.
+Click: the same cells with a wide blur, 30 µm. Individual cells disappear and only local density is left. The same
+calculation now gives chance, the number of matches the piece would get by chance at each position.
+Click: the score is matches minus chance, divided by the noise expected from chance. The clump no longer
+wins: the peak is at the true position. Both maps come out of the same Fourier transform, so the correction costs
+nothing extra.
+Exact form, if asked: Z = (M - C) / sqrt((C + 0.25 rho n) sum g^2), where the extra term keeps the noise estimate
+from collapsing in empty tissue, and sum g^2 is the self-overlap of the 4 µm kernel.
+Across 9 random synthetic tissues the raw count was wrong every time and the corrected score right every time.
+:::
+
+## Backup: candidate verification {visibility="hidden"}
+
+::: {.absolute top="13%" left="5%" width="90%"}
+{{< include /slides/cartoons/_verifier.qmd >}}
+:::
+
+::: {.notes}
+(~1 min)
+A search always returns a best answer, even when the tissue is not there. So every candidate is checked.
+Top row, a true hit. Each row of curves is one placement, and the curve is its score as the rotation is turned.
+Click: the search only tried every 2 degrees, the grey dots. The candidate's peak is narrow and sits between two grid
+steps, so the best grid point is partway up it. Fine-tuning, small changes of rotation, and in practice also shift,
+tilt, scale and depth stretch, climbs to the top: 28.7.
+Click: fine-tuning always raises a score, even on noise. So we take wrong placements, copies of the candidate moved
+sideways by 30 to 600 µm, 60 in practice, and fine-tune each exactly the same way. Each climbs its nearest bump, but
+the bumps are low. (Copies that start close and slide back onto the candidate are not counted.)
+Click: compare. The histogram is every wrong placement's score after fine-tuning (50 valid here), with the candidate
+marked: 28.7 against a best control of 4.1, a margin of 7. Pass.
+Bottom row, a noise hit from the same run: its curve has no tall peak. After fine-tuning it reaches 3.5, and a wrong
+placement reaches 4.2: the candidate sits inside the controls' histogram. Fail.
+(Say, no click) We require a margin of 1.5. On four solved datasets, true poses had margins of 2.3 to 13; every wrong one was
+1.07 or less.
+Honest caveat: the candidate was the best of the whole search and the wrong placements were not, so the test leans in
+the candidate's favour; a fail is a strong statement, a pass less so. Final scores are real (697L, package run);
+the curves and the size of each climb are drawn for illustration, on a square-root scale so the low bumps stay visible.
+:::

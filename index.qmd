@@ -95,9 +95,4 @@ So Igor and I like working with imaging data, and so we are lucky to be able to 
 
 {{< include slides/photon-mosaic.qmd >}}
 
-## References {.smaller visibility="hidden"}
-
-This is how you create a references section, i.e. a bibliography.
-
-::: {#refs}
-:::
+{{< include slides/functional-neuromics.qmd >}}
