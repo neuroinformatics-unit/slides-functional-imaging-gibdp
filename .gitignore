@@ -7,3 +7,7 @@ build/
 .venv/
 
 **/*.quarto_ipynb
+
+# local-only material (sources, drafts, references)
+extras/
+__pycache__/

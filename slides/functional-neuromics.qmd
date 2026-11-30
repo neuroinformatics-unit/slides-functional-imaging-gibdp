@@ -77,7 +77,9 @@ and one confocal volume per round. Target turnaround is one week per brain.
 
 ## Hybridisation chain reaction (HCR)
 
-![](img/fn_hcr_figure.webp){.absolute .nostretch top="30%" left="5%" width="90%"}
+![](img/fn_hcr_step1.png){.absolute .nostretch top="30%" left="5%" width="90%"}
+
+![](img/fn_hcr_step2-4.png){.fragment .absolute .nostretch top="30%" left="5%" width="90%"}
 
 ::: {.footer}
 [Jia, Z., Dong, Y., Xu, H. et al. Mar Life Sci Technol 3, 529–541 (2021)](https://doi.org/10.1007/s42995-021-00098-8)
@@ -86,7 +88,7 @@ and one confocal volume per round. Target turnaround is one week per brain.
 ::: {.notes}
 (~25 s)
 Hybridisation chain reaction. An initiator probe binds the target mRNA (I).
-Fluorescent hairpins A and B open on the initiator in turn and polymerise (II–IV), so each transcript is amplified about a hundredfold with no
+Click: fluorescent hairpins A and B open on the initiator in turn and polymerise (II–IV), so each transcript is amplified about a hundredfold with no
 enzyme. Three to five genes per round, one per colour, then strip and relabel.
 :::
 
@@ -97,7 +99,7 @@ enzyme. Three to five genes per round, one per colour, then strip and relabel.
 ![](img/fn_hcr_xz500.png){.fragment .absolute .nostretch top="17%" left="63%" width="34%" fragment-index=1}
 
 ::: {.fragment .absolute top="61%" left="63%" width="34%" style="font-size: 0.6em;" fragment-index=1}
-SST HCR in a 500 µm cleared section, XZ view.
+Side view (XZ) of a 500 µm cleared section.
 :::
 
 ::: {.notes}
@@ -162,24 +164,6 @@ Click: the in-vivo plane beside it. A surface landmark gets you to the right inj
 to the right 400 µm, at the right depth, at the right rotation.
 :::
 
-## Match score over all translations
-
-::: {.absolute top="17%" left="2%" width="96%"}
-{{< include /slides/cartoons/_intro.qmd >}}
-:::
-
-::: {.notes}
-(~1 min)
-First, one idea, which builds on Bugeon et al. 2022. Take a small piece of the in-vivo data and lay
-it on the ex-vivo tissue at some position. Measure how well the two agree there.
-Click: here, a poor match. That position gets a dim square on the piece's map.
-Click: somewhere else, again poor. Another dim square. Dense tissue always gives some agreement by chance.
-Click: the true position, a full match. A bright square.
-Click: the map for every position at once. A Fourier transform computes the whole map in one step, so we never have
-to try positions one by one. The brightest square is where this piece fits best.
-Next: two ways of scoring the agreement, and how the map is searched.
-:::
-
 ## Finding candidate placements
 
 ::: {.absolute top="17%" left="2%" width="96%"}
@@ -189,11 +173,12 @@ Next: two ways of scoring the agreement, and how the map is searched.
 ::: {.notes}
 (~50 s)
 The same idea for the whole field. The ex-vivo image.
-Click: the in-vivo field, transformed by one parameter set: a rotation, scale and depth stretch. One of two scores,
+Click: the in-vivo field, upright as it was imaged.
+Click: transformed by one parameter set: a rotation, scale and depth stretch. One of two scores,
 PatchNCC on image texture or CellFFT on detected cells, compares it with the ex-vivo image at every translation: a map. Both are built so a
 densely expressed marker cannot win by being dense: they correct for local density and score the field in patches
-that each have to agree (details in the backup slides). This parameter set is wrong, the map is flat, and it goes into
-its place in a grid of parameter sets.
+that each have to agree. This parameter set is wrong, and the map is flat.
+Click: one map per parameter set, so a grid of parameter sets; this map goes into its place.
 Click: another parameter set, the right one. Now the map has a strong peak, and it goes into its own place.
 Click: repeat for every combination of rotation, scale and depth: a cube of score maps.
 Click: the cube can be searched in full, or restricted with priors, for example the expected rotation and scale range.
@@ -240,7 +225,7 @@ Step back and forth to compare.
 ![](img/fn_vision_region.png){.fragment .absolute .nostretch top="15.5%" left="5.5%" width="89%"}
 
 ::: {.footer}
-Fluidics schedule: SWC Advanced Microscopy Facility · Atlas registration: [brainreg](https://brainglobe.info/documentation/brainreg/index.html), [BrainGlobe](https://brainglobe.info)
+[https://brainglobe.info](https://brainglobe.info)
 :::
 
 ::: {.notes}
@@ -259,218 +244,4 @@ its trace, and its expression across the gene panel, read from the colour as muc
 Click: the whole brain is also registered to an atlas with brainreg, part of BrainGlobe.
 Click: so every cell also gets its brain region: here V1, layer 1 for the shallowest cell and layers 2/3 below.
 Capacity target is about 300 brains a year.
-:::
-
-## Backup: registration pipeline {visibility="uncounted"}
-
-![](img/fn_pv_pipeline.png){.absolute .nostretch top="15%" left="2%" width="96%"}
-
-::: {.notes}
-(~40 s)
-Two roles. Proposers search everything, and only need the truth in their top few candidates. A verifier then decides,
-by testing each candidate against deliberately wrong placements treated in exactly the same way.
-Solid boxes are in the neuromics_registration package. Dashed ones are validated in scripts.
-This design comes from registering 14 datasets one at a time with hand-built scripts. A single brain could take days,
-and the long failures were almost always a wrong frame fact, such as the wrong side called the pia or two stacks
-swapped, not a weak algorithm.
-:::
-
-## Backup: datasets registered to date {visibility="uncounted"}
-
-![](img/fn_pv_scoreboard.png){.absolute .nostretch top="15%" left="2%" width="96%"}
-
-::: {.notes}
-Every registration attempted so far, with the evidence each was confirmed by. Three horizontal-section mice were
-registered blind and graded against manual ground truth: 20/20, 8/8 + 4/4, 22/22 sections. Those used the 3D stack
-search, not the two slab proposers shown in the talk.
-:::
-
-
-## Comparison with Bugeon et al. 2022
-
-::: {.fragment fragment-index=1}
-::: {.absolute top="27%" left="0%" width="17%" style="font-size: 0.6em; line-height: 1.3;"}
-**Bugeon et al.**<br>[sparse reporter (Gad2-mCherry)]{style="color: #6b6b6b;"}
-:::
-::: {.absolute top="14%" left="19%" width="17%" style="font-size: 0.5em; text-align: center; color: #6b6b6b;"}
-interneurons only
-:::
-![](img/fn_dens_sparse_tissue.png){.absolute .nostretch top="19%" left="19%" width="17%"}
-
-::: {.absolute top="14%" left="38%" width="17%" style="font-size: 0.5em; text-align: center; color: #6b6b6b;"}
-match count
-:::
-![](img/fn_dens_sparse_raw.png){.absolute .nostretch top="19%" left="38%" width="17%"}
-
-::: {.absolute top="27%" left="57%" width="40%" style="font-size: 0.6em;"}
-most labelled cells have a partner:<br>the match count peaks at the true position
-:::
-:::
-
-::: {.fragment fragment-index=2}
-::: {.absolute top="65%" left="0%" width="17%" style="font-size: 0.6em; line-height: 1.3;"}
-**This work**<br>[GCaMP, all neurons; 20–50% matched]{style="color: #6b6b6b;"}
-:::
-::: {.absolute top="51%" left="19%" width="17%" style="font-size: 0.5em; text-align: center; color: #6b6b6b;"}
-all GCaMP cells
-:::
-![](img/fn_dens_dense_tissue.png){.absolute .nostretch top="57%" left="19%" width="17%"}
-
-::: {.absolute top="46%" left="38%" width="17%" style="font-size: 0.6em; text-align: center; line-height: 1.1;"}
-[σ = 4 µm]{style="color: var(--r-link-color); font-weight: 700;"}<br>[match count]{style="font-size: 0.8em; color: #6b6b6b;"}
-:::
-![](img/fn_dens_dense_raw.png){.absolute .nostretch top="57%" left="38%" width="17%"}
-:::
-
-::: {.fragment fragment-index=3}
-::: {.absolute top="46%" left="57%" width="17%" style="font-size: 0.6em; text-align: center; line-height: 1.1;"}
-[σ = 30 µm]{style="color: var(--r-link-color); font-weight: 700;"}<br>[expected by chance]{style="font-size: 0.8em; color: #6b6b6b;"}
-:::
-![](img/fn_dens_dense_exp.png){.absolute .nostretch top="57%" left="57%" width="17%"}
-:::
-
-::: {.fragment fragment-index=4}
-::: {.absolute top="46%" left="76%" width="17%" style="font-size: 0.6em; text-align: center; line-height: 1.1;"}
-[difference]{style="color: var(--r-link-color); font-weight: 700;"}<br>[excess over chance]{style="font-size: 0.8em; color: #6b6b6b;"}
-:::
-![](img/fn_dens_dense_z.png){.absolute .nostretch top="57%" left="76%" width="17%"}
-:::
-
-::: {.fragment .absolute top="89%" left="0%" width="100%" style="font-size: 0.45em; color: #6b6b6b; text-align: center;" fragment-index=5}
-Other differences: 3D cleared slab instead of thin sections · lateral and axial scale searched · no manual initial alignment
-:::
-
-::: {.footer}
-[Bugeon et al., Nature 607, 330–338 (2022)](https://doi.org/10.1038/s41586-022-04915-7)
-:::
-
-::: {.notes}
-(~1 min 15 s)
-The search I just showed builds directly on Bugeon et al. 2022 from Kenneth Harris's lab: draw cells as Gaussian
-blobs, grid the rotations, and score every translation with one Fourier transform.
-Click: their landmarks were a second, sparse label: Gad2-mCherry interneurons in vivo, matched to Gad1 RNA ex vivo.
-About 15% of cells, and almost every one has a partner. A raw count of matches peaks at the truth.
-Click: we use GCaMP on both sides, so a service does not need a second reporter line in every mouse. But now every
-cell is labelled, and only 20 to 50% have a partner. Dense tissue matches anything: the raw count, cells within about
-4 µm, peaks in the dense clump, the wrong place.
-Click: the fix is a second, wide blur. At 30 µm individual cells disappear and only local density is left: the number
-of matches you would get by chance at each position.
-Click: subtract it, and divide by its expected noise. What remains is matches above chance, and it peaks at the truth.
-This is the CellFFT score.
-Click: the other differences. They registered thin 15 µm sections, one at a time, rigidly, starting from a manual
-alignment and checking every result by eye. We register one cleared 700 µm slab in 3D, and clearing changes the scale,
-so lateral scale and depth stretch are searched too.
-Synthetic tissue, computed: across 9 random tissues the raw count was wrong every time and the corrected score right
-every time; in this example the truth wins by 2.5x.
-:::
-
-## Backup: Patch NCC {visibility="hidden"}
-
-::: {.absolute top="13%" left="5%" width="90%"}
-{{< include /slides/cartoons/_patchncc.qmd >}}
-:::
-
-::: {.notes}
-(~1 min)
-The first method asks the question without detecting cells. It compares image texture directly. The second
-method, next, works on detected cells; the two fail in different ways, so each catches cases the other misses.
-Each row tests one parameter set: a rotation, scale and depth stretch for placing the in-vivo field on the
-ex-vivo volume. Top row, the correct parameter set.
-Click: the two images being compared, in vivo in magenta, transformed by this parameter set, and ex vivo in
-cyan. The in-vivo image is cut into 9 overlapping patches. Each patch is compared with
-the ex-vivo image at every position, after removing local brightness, so bright regions do not win by being bright.
-Each patch also tries a range of depths and keeps the best, so a tilted stack still fits.
-Click: one map per patch. A raw map peaks where that patch sits, so even with the correct parameters the nine peaks
-are in different places. Click: each map is shifted by its patch's offset from the field centre, rotated and scaled
-by the parameter set. Now every map answers "where is the field centre?", and here the peaks line up.
-Click: the maps combined, one strong spot: score 9.0. Click: the overlay at that placement. Cells seen in both
-images turn white.
-Bottom row, an incorrect parameter set, same steps. Click: the in-vivo image now turned by the wrong
-parameters. Click, click: the shifted peaks do not line up, because the offsets were turned the wrong way. Click: no strong spot, score about 3.4.
-Click: the overlay shows it: cyan and magenta stay apart.
-Synthetic pair, package code.
-:::
-
-## Backup: CellFFT score {visibility="hidden"}
-
-::: {.absolute top="32%" left="0%" width="15%" style="font-size: 0.6em; line-height: 1.3;"}
-**ex-vivo cells**<br>[blurred]{style="color: #6b6b6b;"}
-:::
-
-::: {.absolute top="63%" left="0%" width="15%" style="font-size: 0.6em; line-height: 1.3;"}
-**map**<br>[every translation of one piece]{style="color: #6b6b6b;"}
-:::
-
-::: {.absolute top="14%" left="17%" width="20%" style="font-size: 0.6em; text-align: center; line-height: 1.1;"}
-[σ = 4 µm]{style="color: var(--r-link-color); font-weight: 700;"}<br>[matches (M)]{style="font-size: 0.8em; color: #6b6b6b;"}
-:::
-
-![](img/fn_dens_blur4.png){.absolute .nostretch top="23%" left="17%" width="20%"}
-
-![](img/fn_dens_dense_raw.png){.absolute .nostretch top="56%" left="17%" width="20%"}
-
-::: {.fragment fragment-index=1}
-::: {.absolute top="14%" left="39%" width="20%" style="font-size: 0.6em; text-align: center; line-height: 1.1;"}
-[σ = 30 µm]{style="color: var(--r-link-color); font-weight: 700;"}<br>[chance (C)]{style="font-size: 0.8em; color: #6b6b6b;"}
-:::
-
-![](img/fn_dens_blur30.png){.absolute .nostretch top="23%" left="39%" width="20%"}
-
-![](img/fn_dens_dense_exp.png){.absolute .nostretch top="56%" left="39%" width="20%"}
-:::
-
-::: {.fragment fragment-index=2}
-::: {.absolute top="14%" left="61%" width="20%" style="font-size: 0.6em; text-align: center; line-height: 1.1;"}
-[score (Z)]{style="color: var(--r-link-color); font-weight: 700;"}<br>[excess over chance]{style="font-size: 0.8em; color: #6b6b6b;"}
-:::
-
-::: {.absolute top="30%" left="61%" width="20%" style="font-size: 0.8em; text-align: center;"}
-$$Z = \frac{M - C}{\sqrt{C}}$$
-:::
-
-![](img/fn_dens_dense_z.png){.absolute .nostretch top="56%" left="61%" width="20%"}
-:::
-
-::: {.notes}
-(~50 s)
-The second method works on detected cells. First, how each piece's map is scored, on synthetic tissue with one dense
-clump. The orange box is where the piece belongs.
-Left: every ex-vivo cell drawn as a narrow blob, 4 µm. Slide the piece over it and count how many of its cells land
-on a blob: that is the matches map. Dense tissue matches anything, so the map lights up over the clump and its peak is in the
-wrong place.
-Click: the same cells with a wide blur, 30 µm. Individual cells disappear and only local density is left. The same
-calculation now gives chance, the number of matches the piece would get by chance at each position.
-Click: the score is matches minus chance, divided by the noise expected from chance. The clump no longer
-wins: the peak is at the true position. Both maps come out of the same Fourier transform, so the correction costs
-nothing extra.
-Exact form, if asked: Z = (M - C) / sqrt((C + 0.25 rho n) sum g^2), where the extra term keeps the noise estimate
-from collapsing in empty tissue, and sum g^2 is the self-overlap of the 4 µm kernel.
-Across 9 random synthetic tissues the raw count was wrong every time and the corrected score right every time.
-:::
-
-## Backup: candidate verification {visibility="hidden"}
-
-::: {.absolute top="13%" left="5%" width="90%"}
-{{< include /slides/cartoons/_verifier.qmd >}}
-:::
-
-::: {.notes}
-(~1 min)
-A search always returns a best answer, even when the tissue is not there. So every candidate is checked.
-Top row, a true hit. Each row of curves is one placement, and the curve is its score as the rotation is turned.
-Click: the search only tried every 2 degrees, the grey dots. The candidate's peak is narrow and sits between two grid
-steps, so the best grid point is partway up it. Fine-tuning, small changes of rotation, and in practice also shift,
-tilt, scale and depth stretch, climbs to the top: 28.7.
-Click: fine-tuning always raises a score, even on noise. So we take wrong placements, copies of the candidate moved
-sideways by 30 to 600 µm, 60 in practice, and fine-tune each exactly the same way. Each climbs its nearest bump, but
-the bumps are low. (Copies that start close and slide back onto the candidate are not counted.)
-Click: compare. The histogram is every wrong placement's score after fine-tuning (50 valid here), with the candidate
-marked: 28.7 against a best control of 4.1, a margin of 7. Pass.
-Bottom row, a noise hit from the same run: its curve has no tall peak. After fine-tuning it reaches 3.5, and a wrong
-placement reaches 4.2: the candidate sits inside the controls' histogram. Fail.
-(Say, no click) We require a margin of 1.5. On four solved datasets, true poses had margins of 2.3 to 13; every wrong one was
-1.07 or less.
-Honest caveat: the candidate was the best of the whole search and the wrong placements were not, so the test leans in
-the candidate's favour; a fail is a strong statement, a pass less so. Final scores are real (697L, package run);
-the curves and the size of each climb are drawn for illustration, on a square-root scale so the low bumps stay visible.
 :::
