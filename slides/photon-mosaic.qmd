@@ -78,7 +78,7 @@ Miscellaneous other tools and lab-specific scripts
 * multi-day recordings
 * deeper in the brain
 * in freely moving animals
-* imaging at higher frequencies
+* imaging at higher temporal resolution
 * volumetric imaging
 * larger fields of view
 
